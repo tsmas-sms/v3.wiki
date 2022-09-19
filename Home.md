@@ -1,6 +1,6 @@
 * [一、短信发送](https://github.com/tsmas-sms/v3/wiki/%E7%9F%AD%E4%BF%A1%E5%8F%91%E9%80%81)
-* 二、余额查询
-* 三、回执推送
-* 四、号码检测
-* 五、号码检测状态查询
-* 六、错误码表
+* [二、余额查询](https://github.com/tsmas-sms/v3/wiki/%E4%BD%99%E9%A2%9D%E6%9F%A5%E8%AF%A2)
+* [三、回执推送](https://github.com/tsmas-sms/v3/wiki/%E5%9B%9E%E6%89%A7%E6%8E%A8%E9%80%81)
+* [四、号码检测](https://github.com/tsmas-sms/v3/wiki/%E5%8F%B7%E7%A0%81%E6%A3%80%E6%B5%8B)
+* [五、号码检测状态查询](https://github.com/tsmas-sms/v3/wiki/%E5%8F%B7%E7%A0%81%E6%A3%80%E6%B5%8B%E6%9F%A5%E8%AF%A2)
+* [六、错误码表](https://github.com/tsmas-sms/v3/wiki/%E9%94%99%E8%AF%AF%E7%A0%81%E8%A1%A8)
