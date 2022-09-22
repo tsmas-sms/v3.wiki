@@ -171,7 +171,9 @@ price
 > #### 4.1 接口地址：
 http://ip:port/sms/phonenumber/check/v3
 > #### 4.2 请求示例：
+
 POST 请求   JSON格式
+
 `{`
     `"spid":"XXX",`
     `"pwd":"XXX",`
