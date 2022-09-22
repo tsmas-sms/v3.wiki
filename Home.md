@@ -172,12 +172,12 @@ price
 http://ip:port/sms/phonenumber/check/v3
 > #### 4.2 请求示例：
 POST 请求   JSON格式
-{
-    "spid":"XXX",
-    "pwd":"XXX",
-    "phone":"006211111111"，
-    "timestamp":"0901203005"
-}
+`{`
+    `"spid":"XXX",`
+    `"pwd":"XXX",`
+    `"phone":"006211111111"，`
+    `"timestamp":"0901203005"`
+`}`
 
 > #### 4.3 请求参数：
 
