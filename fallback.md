@@ -20,7 +20,6 @@ POST 请求   JSON格式
 
 | 名称  | 类型  | 必填  | 说明  |
 |---|---|---|---|
-
 |spid | String | 是 | 发送账号 |
 |pwd | String | 是 | 密码 |
 |timestamp | String | 是 | 时间戳 |
