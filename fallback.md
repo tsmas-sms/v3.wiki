@@ -21,11 +21,11 @@ POST 请求   JSON格式
 | 名称  | 类型  | 必填  | 说明  |
 |---|---|---|---|
 
-|spid | String | 是 | 发送账号|
-|pwd | String | 是 | 密码|
-|timestamp | String | 是 | 时间戳|
-|msgid | String | 是 | 发送提交返回的流水|
-|phone | String | 否 | 号码（流水和号码必须填一个）|
+|spid | String | 是 | 发送账号 |
+|pwd | String | 是 | 密码 |
+|timestamp | String | 是 | 时间戳 |
+|msgid | String | 是 | 发送提交返回的流水 |
+|phone | String | 否 | 号码（流水和号码必须填一个） |
 
 
 特别说明1：
