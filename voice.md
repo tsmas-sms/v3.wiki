@@ -317,20 +317,20 @@ POST 请求   JSON格式
 	"spid": "XXX",
 	"total": "2",
 	"data": [{
-        "callid":"10001245",
+                "callid":"10001245",
 		"extnumber": "100032030",
 		"disnumber": "5294187456",
 		"phone": "0062862565898",
-        "duration": "0",
-        "hangup": "404",
+                "duration": "0",
+                "hangup": "404",
 		"sid": "123"
 	}, {
-        "callid":"10001246",
+                "callid":"10001246",
 		"extnumber": "100032030",
 		"disnumber": "5294187456",
 		"phone": "0062862565899",
-        "duration": "10",
-        "hangup": "200",
+                "duration": "10",
+                "hangup": "200",
 		"sid": "123"
 	}]
 }
