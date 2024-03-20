@@ -235,7 +235,7 @@ desc	|String|	状态描述
 }
 ```
 
-### 1.5 语音模板通知发送
+### 1.5 语音通知模板发送
 #### 1.5.1 接口地址：
 http://ip:port/voice/sendnotice/v3
 #### 1.5.2 请求示例：
@@ -295,7 +295,7 @@ callid	|String	|流水号
     "status": "0"
 }
 ```
-### 1.6 语音文件通知发送
+### 1.6 语音通知文件发送
 #### 1.6.1 接口地址：
 http://ip:port/voice/sendnotice/v4
 #### 1.6.2 请求示例：
@@ -341,7 +341,7 @@ phone|String	|客户号码
     "status": "0"
 }
 ```
-### 1.7 语音验证码发送
+### 1.7 语音验证码模板发送
 #### 1.7.1 接口地址：
 http://ip:port/voice/sendotp/v3
 #### 1.7.2 请求示例：
@@ -443,7 +443,7 @@ status	|String	|提交状态
 ```
 
 
-### 1.9 明细推送
+### 1.9 语音明细推送
 #### 1.9.1 接口地址：
 http://ip:port/voice/callback（请接收方提供，可以接口修改也可人工配置）
 #### 1.9.2 请求示例：
@@ -488,7 +488,7 @@ POST 请求   JSON格式
 |uuid|String|	否|	通话 uuid
 |customuuid|String|	否|	客户自定义参数
 
-### 1.10 余额查询
+### 1.10 语音余额查询
 #### 1.10.1 接口地址：
 http://ip:port/voice/balance/v3
 #### 1.10.2 请求示例：
