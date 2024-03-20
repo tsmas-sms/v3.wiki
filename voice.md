@@ -297,7 +297,7 @@ callid	|String	|流水号
 ```
 ### 1.6 语音通知文件发送
 #### 1.6.1 接口地址：
-http://ip:port/voice/sendnotice/v4
+http://ip:port/voice/sendfile/v3
 #### 1.6.2 请求示例：
 POST 请求   JSON格式
 ```
@@ -316,7 +316,7 @@ POST 请求   JSON格式
 spid	|String	|是	|发送账号
 pwd	|String	|是	|密码
 phone   |String	|是	|客户号码
-url|String	|是	|url
+url|String	|是	|语音文件地址URL
 timestamp|	String	|是|	时间戳
 sid	|String	|否	|自定义流水号（1-24位数字+字母）
 
@@ -472,7 +472,7 @@ POST 请求   JSON格式
 
 | 名称|类 型| 必填|说明 |
 | -| ---- |--- |----- |
-|spid|String	|是	|流水号
+|spid|String	|是	|发送账号
 |extnumber|String	|是	|坐席号
 |disnumber|String	|是	|主叫号码
 |callnumber|String	|是	|被叫号码
