@@ -169,7 +169,6 @@ pwd	|String	|是	|密码
 extnumber|String	|是	|坐席号
 disnumber|String	|是	|主叫
 phone   |String	|是	|被叫
-tcode	|String	|是	|模板编码
 timestamp|	String	|是|	时间戳
 sid	|String	|否	|自定义流水号（1-24位数字+字母）
 
@@ -216,7 +215,7 @@ pwd	|String	|是	|密码
 extnumber|	String	|是	|坐席号
 phone|String	|是	|客户号码
 timestamp|	String	|是|	时间戳
-sid	|String	|否	|自定义流水号（1-24位数字+字母）
+
 
 #### 1.4.4 返回字段：
 |名称	|类型	|说明|
@@ -236,7 +235,7 @@ desc	|String|	状态描述
 }
 ```
 
-### 1.5 语音通知发送
+### 1.5 语音模板通知发送
 #### 1.5.1 接口地址：
 http://ip:port/voice/sendnotice/v3
 #### 1.5.2 请求示例：
@@ -296,7 +295,7 @@ callid	|String	|流水号
     "status": "0"
 }
 ```
-### 1.6 语音通知发送
+### 1.6 语音文件通知发送
 #### 1.6.1 接口地址：
 http://ip:port/voice/sendnotice/v4
 #### 1.6.2 请求示例：
@@ -305,8 +304,8 @@ POST 请求   JSON格式
 {
     "spid":"XXX",
     "pwd":"XXX",
-    "phones":"0062862565898,0062862565866",
-    "tcode":"code10000152",
+    "phone":"0062862565898",
+    "url":"http://127.0.0.1:8888/abc.wav",
     "sid":"123",
     "timestamp":"1658199144"
 }
@@ -316,8 +315,8 @@ POST 请求   JSON格式
 | -| ---- |--- |----- |
 spid	|String	|是	|发送账号
 pwd	|String	|是	|密码
-phones|	String	|是	|短信接收号码,最大1000条,英文逗号分割
-tcode	|String	|是	|模板编码
+phone   |String	|是	|客户号码
+url|String	|是	|url
 timestamp|	String	|是|	时间戳
 sid	|String	|否	|自定义流水号（1-24位数字+字母）
 
@@ -328,28 +327,14 @@ spid	|String	|发送账号
 status	|String	|提交状态（参考提交状态错误码对照表）
 desc	|String|	状态描述
 sid	|String	|自定义流水号
-results	|String	|返回流水号和号码对照集合
+phone|String	|客户号码
 
-results
 
-|名称	|类型	|说明|
-| ------- | ------- |------- |
-phone	|String	|手机号码
-callid	|String	|流水号
 
 #### 1.6.5 返回示例：
 ```
 {
-    "results": [
-        {
-            "callid": "5180132024926408402",
-            "phone": "0062862565898"
-        },
-        {
-            "callid": "5180132024926408403",
-            "phone": "0062862565866"
-        }
-    ],
+    "phone": "0062862565866"
     "sid": "123",
     "spid": "XXX",
     "desc": "发送成功",
@@ -465,51 +450,43 @@ http://ip:port/voice/callback（请接收方提供，可以接口修改也可人
 POST 请求   JSON格式
 ```
 {
-	"spid": "XXX",
-	"total": "2",
-	"data": [{
-                "callid":"10001245",
-		"extnumber": "100032030",
-		"disnumber": "5294187456",
-		"phone": "0062862565898",
-                "duration": "0",
-                "hangup": "404",
-                "starttime": "2024-01-22 20:25:23",
-                "stoptime":  "2024-01-22 20:25:23",
-		"sid": "123"
-	}, {
-                "callid":"10001246",
-		"extnumber": "100032030",
-		"disnumber": "5294187456",
-		"phone": "0062862565899",
-                "duration": "10",
-                "hangup": "200",
-                "starttime": "2024-01-22 20:25:23",
-                "stoptime":  "2024-01-22 20:25:23",
-		"sid": "123"
-	}]
+    "spid": "XXX",
+    "extnumber":"100032030",
+    "disnumber":"5294187456",
+    "callnumber":"076986789012",
+    "starttime":"2023-06-22 21:23:07",
+    "answertime":"",
+    "endtime":"2023-06-22 21:23:08",
+    "duration":1,
+    "billsec":0,
+    "recordfile":"nil",
+    "serverip":"119.8.185.241",
+    "context":"callout",
+    "method":"2",
+    "uuid":"r-UtsZipPwa7IQBdBmjImc4VuP6RrJSB",
+    "customuuid":"0"
 }
 ```
 
 #### 1.9.3 请求参数：
-| 名称|类 型| 必填|说明 |
-| -| ---- |--- |----- |
-spid	|String	|是	|发送账号
-total	|String	|是	|总条数
-data|	JSON	|是	|回执明细
-
-data结构：
 
 | 名称|类 型| 必填|说明 |
 | -| ---- |--- |----- |
-|callid	|String	|是	|流水号
-|extnumber	|String	|是	|坐席号
-|disnumber	|String	|是	|主叫号码
-|phone	|String	|是	|被叫号码
-|duration	|String|	是|	通话时长
-|hangup	|String	|否	|挂断原因
-|sid	|String|	否|	自定义流水号
-
+|spid|String	|是	|流水号
+|extnumber|String	|是	|坐席号
+|disnumber|String	|是	|主叫号码
+|callnumber|String	|是	|被叫号码
+|starttime|String|	是|	呼叫时间
+|answertime|String	|否	|接通时间
+|endtime|String|	否|	挂机时间
+|duration|String|	否|	接通等待时长
+|billsec|String|	否|	通话时长
+|recordfile|String|	否|	录音文件名
+|serverip|String|	否|	系统 ip
+|context|String|	否|	呼叫方向 callin 呼入 callout 呼出
+|method|String|	否|	拨打方式 2 手拨 3 接口拨打
+|uuid|String|	否|	通话 uuid
+|customuuid|String|	否|	客户自定义参数
 
 ### 1.10 余额查询
 #### 1.10.1 接口地址：
