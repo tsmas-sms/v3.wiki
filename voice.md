@@ -204,7 +204,187 @@ callid	|String	|流水号
     "status": "0"
 }
 ```
+### 1.3 语音通知发送
+#### 1.3.1 接口地址：
+http://ip:port/voice/sendnotice/v3
+#### 1.3.2 请求示例：
+POST 请求   JSON格式
+```
+{
+    "spid":"XXX",
+    "pwd":"XXX",
+    "phones":"0062862565898,0062862565866",
+    "tcode":"code10000152",
+    "sid":"123",
+    "timestamp":"1658199144"
+}
+```
+#### 1.3.3 请求参数：
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+spid	|String	|是	|发送账号
+pwd	|String	|是	|密码
+phones|	String	|是	|短信接收号码,最大1000条,英文逗号分割
+tcode	|String	|是	|模板编码
+timestamp|	String	|是|	时间戳
+sid	|String	|否	|自定义流水号（1-24位数字+字母）
 
+#### 1.3.4 返回字段：
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+spid	|String	|发送账号
+status	|String	|提交状态（参考提交状态错误码对照表）
+desc	|String|	状态描述
+sid	|String	|自定义流水号
+results	|String	|返回流水号和号码对照集合
+
+results
+
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+phone	|String	|手机号码
+callid	|String	|流水号
+
+#### 1.3.5 返回示例：
+```
+{
+    "results": [
+        {
+            "callid": "5180132024926408402",
+            "phone": "0062862565898"
+        },
+        {
+            "callid": "5180132024926408403",
+            "phone": "0062862565866"
+        }
+    ],
+    "sid": "123",
+    "spid": "XXX",
+    "desc": "发送成功",
+    "status": "0"
+}
+```
+
+### 1.3 语音通知发送
+#### 1.3.1 接口地址：
+http://ip:port/voice/sendnotice/v3
+#### 1.3.2 请求示例：
+POST 请求   JSON格式
+```
+{
+    "spid":"XXX",
+    "pwd":"XXX",
+    "phones":"0062862565898,0062862565866",
+    "tcode":"code10000152",
+    "sid":"123",
+    "timestamp":"1658199144"
+}
+```
+#### 1.3.3 请求参数：
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+spid	|String	|是	|发送账号
+pwd	|String	|是	|密码
+phones|	String	|是	|短信接收号码,最大1000条,英文逗号分割
+tcode	|String	|是	|模板编码
+timestamp|	String	|是|	时间戳
+sid	|String	|否	|自定义流水号（1-24位数字+字母）
+
+#### 1.3.4 返回字段：
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+spid	|String	|发送账号
+status	|String	|提交状态（参考提交状态错误码对照表）
+desc	|String|	状态描述
+sid	|String	|自定义流水号
+results	|String	|返回流水号和号码对照集合
+
+results
+
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+phone	|String	|手机号码
+callid	|String	|流水号
+
+#### 1.3.5 返回示例：
+```
+{
+    "results": [
+        {
+            "callid": "5180132024926408402",
+            "phone": "0062862565898"
+        },
+        {
+            "callid": "5180132024926408403",
+            "phone": "0062862565866"
+        }
+    ],
+    "sid": "123",
+    "spid": "XXX",
+    "desc": "发送成功",
+    "status": "0"
+}
+```
+### 1.3 语音通知发送
+#### 1.3.1 接口地址：
+http://ip:port/voice/sendnotice/v3
+#### 1.3.2 请求示例：
+POST 请求   JSON格式
+```
+{
+    "spid":"XXX",
+    "pwd":"XXX",
+    "phones":"0062862565898,0062862565866",
+    "tcode":"code10000152",
+    "sid":"123",
+    "timestamp":"1658199144"
+}
+```
+#### 1.3.3 请求参数：
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+spid	|String	|是	|发送账号
+pwd	|String	|是	|密码
+phones|	String	|是	|短信接收号码,最大1000条,英文逗号分割
+tcode	|String	|是	|模板编码
+timestamp|	String	|是|	时间戳
+sid	|String	|否	|自定义流水号（1-24位数字+字母）
+
+#### 1.3.4 返回字段：
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+spid	|String	|发送账号
+status	|String	|提交状态（参考提交状态错误码对照表）
+desc	|String|	状态描述
+sid	|String	|自定义流水号
+results	|String	|返回流水号和号码对照集合
+
+results
+
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+phone	|String	|手机号码
+callid	|String	|流水号
+
+#### 1.3.5 返回示例：
+```
+{
+    "results": [
+        {
+            "callid": "5180132024926408402",
+            "phone": "0062862565898"
+        },
+        {
+            "callid": "5180132024926408403",
+            "phone": "0062862565866"
+        }
+    ],
+    "sid": "123",
+    "spid": "XXX",
+    "desc": "发送成功",
+    "status": "0"
+}
+```
 ### 1.4 语音验证码发送
 #### 1.4.1 接口地址：
 http://ip:port/voice/sendotp/v3
