@@ -414,7 +414,7 @@ POST 请求   JSON格式
     "pwd":"XXX",
     "phone":"0062862565898",
     "tcode":"code10000152",
-    "vcode":"123456",
+    "tpram":{"name":"yintong","age":"18"},
     "sid":"123",
     "timestamp":"1658199144"
 }
