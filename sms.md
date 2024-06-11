@@ -209,6 +209,52 @@ price
 |unitprice	|String|	单价|
 |urrency	|String	|币种|
 
+### 4.2 上行推送
+
+> #### 4.2.1 接口地址：
+http://ip:port/sms/morecevie（请接收方提供）
+> #### 4.2.2 请求示例：
+POST 请求   JSON格式
+
+```
+{
+	"spid": "XXX",
+	"total": "2",
+	"mos": [{
+		"spno": "1065033",
+		"message": "OK",
+		"phone": "0062862565898",
+                "msgid":"432123432523412"
+		}, {
+		"spno": "10650331",
+		"message": "THANK YOU",
+		"phone": "0062862565899",
+                "msgid":"432123432523413"
+		}]
+}
+
+```
+
+
+
+> #### 4.2.3 请求参数：
+
+| 名称  | 类型  | 必填  | 说明  |
+|---|---|---|---|
+|spid|	String	|是|	发送账号|
+|total|String|	是	|总数|
+|mos|json|	是	|上行详细|
+
+
+mos
+| 名称  | 类型  | 必填  | 说明  |
+|---|---|---|---|
+|message|	String	|是|	内容|
+|phone|String|	是	|手机号码|
+|spno|String|	是	|通道号|
+|msgid|String|	是	|流水号|
+
+
 
 ### 5.1 号码检测接口
 
