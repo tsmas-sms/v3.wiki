@@ -20,7 +20,7 @@ POST 请求   JSON格式
                 "key":"verifycode",
                 "value":"181625"
             },
-            "to":"13832656565",
+            "receiver":"5283265xxxx",
             "sid":"CUS_ID_V3100001"
         }
     ]
@@ -39,7 +39,7 @@ POST 请求   JSON格式
                 "name":"zhangsan",
                 "age":"18"
             },
-            "to":"1312887****@163.com",
+            "receiver":"1312887****@163.com",
             "sid":"CUS_ID_V3100001"
         },
         {
@@ -47,7 +47,7 @@ POST 请求   JSON格式
                 "name":"lisi",
                 "age":"18"
             },
-            "to":"1312887****@163.com",
+            "receiver":"1312887****@163.com",
             "sid":"CUS_ID_V3100001"
         }
     ]
