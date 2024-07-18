@@ -7,6 +7,25 @@ http://ip:port/universal/send/v3
 #### 1.1.2 请求示例：
 POST 请求   JSON格式
 ```
+--短信验证码发送
+{
+    "spid":"XXX",
+    "pwd":"XXX",
+    "timestamp":"1658199144",
+    "mtype":"SMS",
+    "tcode":"sms102365",
+    "exmts":[
+        {
+            "tpram":{
+                "key":"verifycode",
+                "value":"181625"
+            },
+            "to":"13832656565",
+            "sid":"CUS_ID_V3100001"
+        }
+    ]
+}
+
 --邮件模板发送
 {
     "spid":"XXX",
