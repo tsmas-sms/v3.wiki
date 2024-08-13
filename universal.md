@@ -16,10 +16,7 @@ POST 请求   JSON格式
     "tcode":"sms102365",
     "exmts":[
         {
-            "tpram":{
-                "key":"verifycode",
-                "value":"181625"
-            },
+            "tpram":{"verifycode","181625"},
             "receiver":"5283265xxxx",
             "sid":"CUS_ID_V3100001"
         }
@@ -35,20 +32,14 @@ POST 请求   JSON格式
     "tcode":"mail102365",
     "exmts":[
         {
-            "tpram":{
-                "name":"zhangsan",
-                "age":"18"
-            },
+            "tpram":{"name":"zhangsan","age":"19"},
             "receiver":"1312887****@163.com",
             "sid":"CUS_ID_V3100001"
         },
         {
-            "tpram":{
-                "name":"lisi",
-                "age":"18"
-            },
-            "receiver":"1312887****@163.com",
-            "sid":"CUS_ID_V3100001"
+            "tpram":{"name":"lisi","age":"18"},
+            "receiver":"1312889****@163.com",
+            "sid":"CUS_ID_V3100002"
         }
     ]
 }
