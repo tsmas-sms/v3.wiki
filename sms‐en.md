@@ -1,235 +1,235 @@
-## 短信HTTP接口说明
+## SMS HTTP interface description
 
 
-### 1.1 短信发送
-> #### 1.1.1 接口地址：
-          http://ip:port/sms/send/v3
-> #### 1.1.2 请求示例：
+### 1.1 SMS sending
+> #### 1.1.1 Interface address:
+http://ip:port/sms/send/v3
+> #### 1.1.2 Request example:
 
-POST 请求   JSON格式
+POST request JSON format
 
 ```
 {
-    "spid":"XXX",
-    "pwd":"XXX",
-    "phones":"0062862565898,0062862565866",
-    "message":"48656C6C6F20776F726C64",
-    "sid":"123",
-    "timestamp":"1658199144",
-    "senderid":"UNICO",
-    "email":"xxx.@example.com"
+" spid ":"XXX",
+" pwd ":"XXX",
+"phones":"0062862565898,0062862565866",
+"message":"48656C6C6F20776F726C64",
+"sid":"123",
+"timestamp":"1658199144",
+" senderid ":"UNICO",
+"email":"xxx.@example.com"
 }
 ```
 
 
-> #### 1.1.3 请求参数：
+> #### 1.1.3 Request parameters:
 
-| 名称  | 类型  | 必填  | 说明  |
+| Name| Type| Required| Description|
 |---|---|---|---|
-| spid |String| 是  | 发送账号  |
-| pwd  |String| 是  | 密码，见特别说明1|
-| phones|String| 是|  短信接收号码,最大1000条,英文逗号分割 |		
-|message|	String	|是|	短信内容（UTF-8编码后转16进制）例如：Hello world，经过编码后变成48656C6C6F20776F726C64|
-|timestamp	|String	|是|	时间戳|
-|sid	|String	|否	|自定义流水号（1-24位数字+字母）|
-|senderid|	String	|否	|指定senderid发送|
-|email|	String	|否	|邮箱 例如：xxx.@example.com|
+| spid |String| yes| sending account|
+| pwd |String| Yes| Password, see Special Note 1|
+| phones|String | Yes| SMS receiving numbers, up to 1000, separated by commas|		
+|message| 	String|Yes|SMS content (UTF-8 encoded and converted to hexadecimal) For example: Hello world, after encoding, it becomes 48656C6C6F20776F726C64|
+|timestamp 	|String|Yes|Timestamp|
+| sid 	|String|No|Custom serial number (1-24 digits + letters)|
+| senderid | 	String|No|Specify senderid to send|
+|email| 	String|No|Email address, for example: xxx.@example.com|
 
-特别说明1：
-密文传输加密规则：
-pwd = MD5(spid + 固定字符串(00000000) + pwd(明文) + timestamp), timestamp请传当前发送时间，否则可能超过有效期，校验不通过。
-> #### 1.1.4 返回字段：
+Special Note 1:
+Ciphertext transmission encryption rules:
+pwd = MD5( spid + fixed string (00000000) + pwd (plain text) + timestamp), please enter the current sending time for timestamp, otherwise it may exceed the validity period and fail the verification.
+> #### 1.1.4 Return fields:
 
-|名称|	类型|	说明|
+|Name| 	Type|Description|
 |---|---|---|
-|spid	|String|	发送账号|
-|status	|String	|提交状态（参考提交状态错误码对照表）|
-|desc	|String	|状态描述|
-|sid	|String	|自定义流水号|
-|results|	String|	返回流水号和号码对照集合|
+| spid 	|String|Sending account|
+|status 	|String|Submission status (refer to the submission status error code comparison table)|
+|desc 	|String|Status description|
+| sid 	|String|Custom serial number|
+|results| 	String|Returns the serial number and number comparison set|
 
 results
 
-|名称|	类型|	说明|
+|Name| 	Type|Description|
 |---|---|---|
-|phone|	String|	手机号码|
-|msgid|	String|	流水号|
+|phone| 	String|Mobile phone number|
+| msgid | 	String|Serial number|
 
-> #### 1.1.5 返回示例：
+> #### 1.1.5 Return example:
 
 ```
 {
-    "results": [
-        {
-            "msgid": "5180132024926408402",
-            "phone": "0062862565898"
-        },
-        {
-            "msgid": "5180132024926408403",
-            "phone": "0062862565866"
-        }
-    ],
-    "sid": "123",
-    "spid": "XXX",
-    "desc": "发送成功",
- "status": "0"
+"results": [
+{
+" msgid ": "5180132024926408402",
+"phone": "0062862565898"
+},
+{
+" msgid ": "5180132024926408403",
+"phone": "0062862565866"
+}
+],
+" sid ": "123",
+" spid ": "XXX",
+"desc": "Sent successfully",
+"status": "0"
 }
    
 ```
-### 2.1 短信回填
-> #### 2.1.1 接口地址：
-          http://ip:port/sms/fallback/v3
-> #### 2.1.2 请求示例：
+### 2.1 SMS backfill
+> #### 2.1.1 Interface address:
+http://ip:port/sms/fallback/v3
+> #### 2.1.2 Request example:
 
-POST 请求   JSON格式
+POST request JSON format
 
 ```
 {
-    "spid":"XXX",
-    "pwd":"XXX",
-    "phone":"0062862565898",
-    "msgid":"123",
-    "timestamp":"1658199144"
+" spid ":"XXX",
+" pwd ":"XXX",
+"phone":"0062862565898",
+"msgid":"123",
+"timestamp":"1658199144"
 }
 ```
 
 
-> #### 2.1.3 请求参数：
+> #### 2.1.3 Request parameters:
 
-| 名称  | 类型  | 必填  | 说明  |
+| Name| Type| Required| Description|
 |---|---|---|---|
-|spid | String | 是 | 发送账号 |
-|pwd | String | 是 | 密码 |
-|timestamp | String | 是 | 时间戳 |
-|msgid | String | 是 | 发送提交返回的流水 |
-|phone | String | 否 | 号码（流水和号码必须填一个） |
+| spid | String | Yes | Sending account |
+| pwd | String | Yes | Password |
+|timestamp | String | yes | timestamp |
+| msgid | String | Yes | Send the returned sequence of submission |
+|phone | String | No | Number (one of the two must be filled in) |
 
 
-特别说明1：
-密文传输加密规则：
-pwd = MD5(spid + 固定字符串(00000000) + pwd(明文) + timestamp), timestamp请传当前发送时间，否则可能超过有效期，校验不通过。
-> #### 2.1.4 返回字段：
+Special Note 1:
+Ciphertext transmission encryption rules:
+pwd = MD5( spid + fixed string (00000000) + pwd (plain text) + timestamp), please enter the current sending time for timestamp, otherwise it may exceed the validity period and fail the verification.
+> #### 2.1.4 Return fields:
 
-|名称|	类型|	说明|
+|Name| 	Type|Description|
 |---|---|---|
-|spid	|String|	发送账号|
-|status	|String	|提交状态（参考提交状态错误码对照表）|
+| spid 	|String|Sending account|
+|status 	|String|Submission status (refer to the submission status error code comparison table)|
 
-> #### 2.1.5 返回示例：
+> #### 2.1.5 Return example:
 
 ```
 {
-    "spid": "XXX",
-    "status": "0"
+" spid ": "XXX",
+"status": "0"
 }
    
 ```
-### 3.1 余额查询
+### 3.1 Balance Query
 
-> #### 3.1.1 接口地址：
+> #### 3.1.1 Interface address:
 http://ip:port/sms/balance/v3
-> #### 3.1.2 请求示例：
-POST 请求   JSON格式
+> #### 3.1.2 Request example:
+POST request JSON format
 
 ```
 {
-    "spid":"XXX",
-    "pwd":"XXX",
-    "timestamp":"0901203005"
+" spid ":"XXX",
+" pwd ":"XXX",
+"timestamp":"0901203005"
 }
 ```
 
 
-> #### 3.1.3 请求参数：
+> #### 3.1.3 Request parameters:
 
-| 名称  | 类型  | 必填  | 说明  |
+| Name| Type| Required| Description|
 |---|---|---|---|
-|spid	|String|	是|	发送账号|
-|pwd	|String	|是|	密码|
-|timestamp|	String|	是|	时间戳|
+| spid 	|String|Yes|Sending account|
+| pwd 	|String|Yes|Password|
+|timestamp| 	String|Yes|Timestamp|
 
-> #### 3.1.4 返回字段：
+> #### 3.1.4 Return fields:
 
-|名称	|类型|	说明|
+|Name 	|Type|Description|
 |---|---|---|
-|spid	|String	|发送账号|
-|status	|String	|提交状态|
-|balance|	String	|余额（条数）|
+| spid 	|String|Sending account|
+|status 	|String|Submission status|
+|balance| 	String|Balance (number of items)|
 
-> #### 3.1.5 返回示例：
+> #### 3.1.5 Return example:
 
 ```
 {
-    "spid":"XXX",
-    "status":"0",
-    "balance":"9999"
+" spid ":"XXX",
+"status":"0",
+"balance":"9999"
 }
 ```
 
 
-### 4.1 回执推送
+### 4.1 Receipt Push
 
-> #### 4.1.1 接口地址：
-http://ip:port/sms/rptrecevie（请接收方提供）
-> #### 4.1.2 请求示例：
-POST 请求   JSON格式
+> #### 4.1.1 Interface address:
+http://ip:port/sms/rptrecevie (receiver please provide)
+> #### 4.1.2 Request example:
+POST request JSON format
 
 ```
 {
-	"errcode": "DELIVRD",
-	"msgid": "XXX",
+	" errcode ": "DELIVRD",
+	" msgid ": "XXX",
 	"phone": "0062862565898",
 	"price": {
 		"currency": "RMB",
-		"unitprice": "0.006"
+		" unitprice ": "0.006"
 	},
-	"sid": "123",
-	"spid": "XXX",
+	" sid ": "123",
+	" spid ": "XXX",
 	"total": "1"
 }
 ```
 
 
 
-> #### 4.1.3 请求参数：
+> #### 4.1.3 Request parameters:
 
-| 名称  | 类型  | 必填  | 说明  |
+| Name| Type| Required| Description|
 |---|---|---|---|
-|spid|	String	|是|	发送账号|
-|msgid	|String|	是	|返回流水号|
-|phone	|String|	是	|手机号码|
-|errcode|	String|	是	|回执错误码（参考回执报告错误码对照表）|
-|sid	|String|	否	|自定义流水号|
-|total|	String|	是	|总条数|
-|price	|String	|是|	价格|
+| spid | 	String|Yes|Sending account|
+| msgid 	|String|Yes|Return serial number|
+|phone 	|String|Yes|Mobile phone number|
+| errcode | 	String|Yes|Receipt error code (refer to the Receipt Report Error Code Comparison Table)|
+| sid 	|String|No|Custom serial number|
+|total| 	String| is|total number|
+|price 	|String|Yes|price|
 
 price
-|名称	|类型	|说明|
+|Name 	|Type|Description|
 |---|---|---|
-|unitprice	|String|	单价|
-|urrency	|String	|币种|
+| unitprice 	|String|unitprice|
+| urrency 	|String|Currency|
 
-### 4.2 上行推送
+### 4.2 Uplink push
 
-> #### 4.2.1 接口地址：
-http://ip:port/sms/morecevie（请接收方提供）
-> #### 4.2.2 请求示例：
-POST 请求   JSON格式
+> #### 4.2.1 Interface address:
+http://ip:port/sms/morecevie (Please provide by the recipient)
+> #### 4.2.2 Request example:
+POST request JSON format
 
 ```
 {
-	"spid": "XXX",
+	" spid ": "XXX",
 	"total": "2",
-	"mos": [{
-		"spno": "1065033",
+	" mos ": [{
+		" spno ": "1065033",
 		"message": "OK",
 		"phone": "0062862565898",
-                "msgid":"432123432523412"
+"msgid":"432123432523412"
 		}, {
-		"spno": "10650331",
+		" spno ": "10650331",
 		"message": "THANK YOU",
 		"phone": "0062862565899",
-                "msgid":"432123432523413"
+"msgid":"432123432523413"
 		}]
 }
 
@@ -237,67 +237,67 @@ POST 请求   JSON格式
 
 
 
-> #### 4.2.3 请求参数：
+> #### 4.2.3 Request parameters:
 
-| 名称  | 类型  | 必填  | 说明  |
+| Name| Type| Required| Description|
 |---|---|---|---|
-|spid|	String	|是|	发送账号|
-|total|String|	是	|总数|
-|mos|json|	是	|上行详细|
+| spid | 	String|Yes|Sending account|
+| total|String | 	Yes|total number|
+| mos|json | 	yes | upline detail |
 
 
 mos
-| 名称  | 类型  | 必填  | 说明  |
+| Name| Type| Required| Description|
 |---|---|---|---|
-|message|	String	|是|	内容|
-|phone|String|	是	|手机号码|
-|spno|String|	是	|通道号|
-|msgid|String|	是	|流水号|
+|message| 	String|Yes|Content|
+| phone|String | 	Yes|mobile phone number|
+| spno|String | 	Yes|Channel number|
+| msgid|String | 	Yes|Serial number|
 
 
 
-### 5.1 号码检测接口
+### 5.1 Number Detection Interface
 
-> #### 5.1.1 接口地址：
+> #### 5.1.1 Interface address:
 http://ip:port/sms/phonenumber/check/v3
-> #### 5.1.2 请求示例：
+> #### 5.1.2 Request example:
 
-POST 请求   JSON格式
+POST request JSON format
 
 `{`
-    `"spid":"XXX",`
-    `"pwd":"XXX",`
-    `"phone":"006211111111"，`
-    `"timestamp":"0901203005"`
+`" spid ":"XXX ",`
+`" pwd ":"XXX ",`
+`"phone":"006211111111",`
+`"timestamp":"0901203005"`
 `}`
 
-> #### 5.1.3 请求参数：
+> #### 5.1.3 Request parameters:
 
-| 名称  | 类型  | 必填  | 说明  |
+| Name| Type| Required| Description|
 |---|---|---|---|
-|spid	String|	是	|发送账号|
-|pwd|	String|	是	|密码，见特别说明1：|
-|timestamp|	String|	是|	时间戳|
-|phone|	String|	是|	检测号码|
+| spid 	String|Yes|Sending account|
+| pwd | 	String|Yes|Password, see Special Note 1:|
+|timestamp| 	String|Yes|Timestamp|
+|phone| 	String|Yes|Detection number|
 
-特别说明1：
-密文传输加密规则：
-pwd = MD5(spid + 固定字符串(00000000) + pwd(明文) + timestamp), timestamp请传当前发送时间，否则可能超过有效期，校验不通过。
-> #### 5.1.4 返回字段：
+Special Note 1:
+Ciphertext transmission encryption rules:
+pwd = MD5( spid + fixed string (00000000) + pwd (plain text) + timestamp), please enter the current sending time for timestamp, otherwise it may exceed the validity period and fail the verification.
+> #### 5.1.4 Return fields:
 
-|名称	|类型|	说明|
+|Name 	|Type|Description|
 |---|---|---|
-|spid	|String	|发送账号|
-|msgid	|String	|返回流水号|
-|status|	String|	提交状态（参考提交状态错误码对照表）|
-|des|	String	|状态描述|
+| spid 	|String|Sending account|
+| msgid 	|String|Return serial number|
+|status| 	String|Submission status (refer to the submission status error code comparison table)|
+|des| 	String|Status description|
 
-> #### 5.1.5 返回示例：
+> #### 5.1.5 Return example:
 
 ```
 {
-	"msgid": "5180132024926408402",
-	"spid": "TESTHZ",
+	" msgid ": "5180132024926408402",
+	" spid ": "TESTHZ",
 	"status": "0",
 	"des": "ACCEPTD"
 }
@@ -305,78 +305,78 @@ pwd = MD5(spid + 固定字符串(00000000) + pwd(明文) + timestamp), timestamp
 
 
 
-### 6.1 号码检测状态查询接口
+### 6.1 Number detection status query interface
 
-> #### 6.1.1 接口地址：
+> #### 6.1.1 Interface address:
 http://ip:port/sms/phonenumber/query/v3
-> #### 6.1.2 请求示例：
-POST 请求   JSON格式
+> #### 6.1.2 Request example:
+POST request JSON format
 
 ```
 {
-    "spid":"XXX",
-    "pwd":"XXX",
-    "phone":"0062862565898",
-    "msgid":"123",
-    "beginTime":"2022-02-13 00:00:00",
-    "endTime":"2022-02-25 23:59:59"
+" spid ":"XXX",
+" pwd ":"XXX",
+"phone":"0062862565898",
+"msgid":"123",
+"beginTime":"2022-02-13 00:00:00",
+"endTime":"2022-02-25 23:59:59"
 }
 ```
 
 
-> #### 6.1.3 请求参数：
+> #### 6.1.3 Request parameters:
 
-| 名称  | 类型  | 必填  | 说明  |
+| Name| Type| Required| Description|
 |---|---|---|---|
-|spid	|String|	是|	发送账号|
-|pwd|	String	|是	|密码|
-|timestamp|	String	|否	|时间戳（密码密文传输时必传）|
-|phone|	String	|否	|检测号码|
-|msgid	|String	|否	|流水号（检测时响应的）|
-|begintime	|String|	是|	开始时间|
-|endtime|	String	|是	|结束时间|
-|currentpage|	String	|否	|当前页（不传默认为1）|
-|size|	String|	否|	每页条数（不传默认为20）|
+| spid 	|String|Yes|Sending account|
+| pwd | 	String|Yes|Password|
+|timestamp| 	String|No|Timestamp (must be transmitted when the password is encrypted)|
+|phone| 	String|No|Detection number|
+| msgid 	|String|No|Serial number (response during detection)|
+| begintime 	|String|Yes|Start time|
+| endtime | 	String|Yes|End time|
+| currentpage | 	String|No|Current page (default is 1 if not passed)|
+|size| 	String|No|Number of entries per page (default is 20 if not specified)|
 
-特别说明1：
-密文传输加密规则：
-pwd = spid + 固定字符串(00000000) + pwd(明文) + 时间戳，再进行MD5加密.
-时间戳请传当前发送时间，否则可能超过有效期，校验不通过。
+Special Note 1:
+Ciphertext transmission encryption rules:
+pwd = spid + fixed string (00000000) + pwd (plain text) + timestamp, then MD5 encrypted.
+Please pass the current sending time as the timestamp, otherwise it may exceed the validity period and fail the verification.
 
-> #### 6.1.4 返回字段：
+> #### 6.1.4 Return fields:
 
-|名称|	类型|	说明|
+|Name| 	Type|Description|
 |---|---|---|
-|success	|boolean	|查询状态|
-|message	|String	返回描述|
-|result	|String|	返回对象|
+|success 	| boolean 	|query status|
+|message 	|String return description|
+|result 	|String|Return object|
 
-result
-| 名称  | 类型   | 说明  |
+Result
+| Name| Type| Description|
 |---|---|---|
-|current	|int	|当前页|
-|total|	int|	总数|
-|size|	int|	每页条数|
-|records|	list|	查询结果集|
+|current 	|int|Current page|
+|total| 	int|total|
+|size| 	int|Number of entries per page|
+|records| 	list|query result set|
 
 records
-| 名称  | 类型   | 说明  |
+| Name| Type| Description|
 |---|---|---|
-|phone	|String	|号码|
-|msgid	|String	|流水号|
-|status	|String	|检测状态|
-|statusdes	|String	状态描述|
-|checktime	|String|	检测时间|
+|phone 	|String|number|
+| msgid 	|String|serial number|
+|status 	|String|Detection status|
+| statusdes 	|String status description|
+| checktime 	|String|Check time|
 
-> #### 6.1.5 返回示例：
+> #### 6.1.5 Return example:
 
 ```
 {
-	"message": "成功",
+	"message": "Success",
 	"result": {
 		"current": 1,
 		"records": [{
-			"checktime": "2022-02-18 15:03:49",
+			" checktime ": "2022-02-18 15:03:49",
 			"phone": "006281238967146",
 			"msgid": "8150316007295224508",
 			"status": 0,
@@ -396,68 +396,68 @@ records
 ```
 
 
-status  检测状态
-|状态|	描述|
+status detection status
+|Status| 	Description|
 |---|---|
-|0|	被叫有振铃|
-|-1|	|检测中|
-|1	|被叫有接听|
-|404|	空号|
-|-7	|用户忙|
-|-8|	关机|
-|-9|	不在服务区|
-|-80|	暂时无法接通|
-### 7.1 错误码表
+|0| 	The called party is ringing|
+|-1| 	|Checking|
+|1 	|The called party answered the call|
+|404| 	No number|
+|-7 	|User busy|
+|-8| 	Shutdown|
+|-9| 	Not in service area|
+|-80| 	Temporarily unavailable|
+### 7.1 Error code table
 
-> #### 7.1.1 提交状态错误码对照表
+> #### 7.1.1 Submission Status Error Code Comparison Table
 
-|错误状态	|错误描述|
+|Error status 	|Error description|
 |---|---|
-|0/ACCEPTD	|提交成功|
-|-1	|账号或者密码错误|
-|-2	|存在非法号码|
-|-3	|扣费失败|
-|-4	|号码为空|
-|-5	|内容为空|
-|-6	|未报备签名|
-|-7	|通道分配错误|
-|-8	|余额不足|
-|-9	|号码重复|
-|-10	|号码为空|
-|-11	|发送次数受限|
-|-12	|非法请求IP|
-|-13	|命令错误|
-|-14	|自定义流水错误（1-24位数字+字母）|
-|-15	|时间范围错误|
-|-16|	加密密码错误|
-|-100|	未知错误|
+|0/ACCEPTD 	|Submission successful|
+|-1 	|Wrong account or password|
+|-2 	|Illegal number exists|
+|-3 	| Deduction failed |
+|-4 	|Number is empty|
+|-5 	|Content is empty|
+|-6 	|Unsigned|
+|-7 	|Channel allocation error|
+|-8 	|Insufficient balance|
+|-9 	|Duplicate number|
+|-10 	|Number is empty|
+|-11 	|The number of sending times is limited|
+|-12 	|Illegal request IP|
+|-13 	|Command error|
+|-14 	|Custom transaction error (1-24 digits + letters)|
+|-15 	|Wrong time range|
+|-16| 	Wrong encryption password|
+|-100| 	Unknown error|
 
-> #### 7.1.2 回执报告错误码对照表
+> #### 7.1.2 Receipt Report Error Code Comparison Table
 
-|错误状态|错误描述|
+|Error status|Error description|
 |---|---|
-|0/DELIVRD	|短信送到手机|
-|EXPIRED	|短信过期|
-|DELETED	|短信被删除|
-|UNDELIV	|无法投递|
-|UNKNOWN	|状态不知|
-|REJECTD	|短信被拒绝|
-|ACCEPTD	|API接口消息被接收|
-|REJECTD	|API接口消息被拒绝|
+|0/DELIVRD 	|SMS sent to mobile phone|
+|EXPIRED 	|SMS expired|
+|DELETED 	|The message was deleted|
+|UNDELIV 	|UNDELIV|
+|UNKNOWN 	| Status unknown|
+|REJECTD 	|SMS rejected|
+|ACCEPTD 	|API interface message received|
+|REJECTD 	|API interface message rejected|
 
-### 8.1、JAVA调用发送示例
+### 8.1, JAVA call sending example
 
 
 ```
-import com.alibaba.fastjson.JSON;
+import com.alibaba .fastjson.JSON ;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
+import java.io.BufferedReader ;
+import java.io.IOException ;
+import java.io.InputStream ;
+import java.io.InputStreamReader ;
+import java.net.HttpURLConnection ;
 import java.net.URL;
-import java.security.MessageDigest;
+import java.security .MessageDigest ;
 import java.security.NoSuchAlgorithmException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
