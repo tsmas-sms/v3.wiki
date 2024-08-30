@@ -1,819 +1,585 @@
-## SMS HTTP interface description
+## 语音HTTP接口说明
 
 
-### 1.1 SMS sending
-> #### 1.1.1 Interface address:
-http://ip:port/sms/send/v3
-> #### 1.1.2 Request example:
-
-POST request JSON format
-
+### 1.1 语音模板生成
+#### 1.1.1 接口地址：
+http://ip:port/voice/template/create/v3
+#### 1.1.2 请求示例：
+POST 请求   JSON格式
 ```
 {
-" spid ":"XXX",
-" pwd ":"XXX",
-"phones":"0062862565898,0062862565866",
-"message":"48656C6C6F20776F726C64",
-"sid":"123",
-"timestamp":"1658199144",
-" senderid ":"UNICO",
-"email":"xxx.@example.com"
+    "spid":"XXX",
+    "pwd":"XXX",
+    "tname":"验证码",
+    "type":"TXT",
+    "tcontent":"您本次登录平台验证码为：{验证码}，两分钟内有效。",
+    "timestamp":"1658199144"
+}
+
+```
+
+
+#### 1.1.3 请求参数：
+
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+| spid|String	|是	|发送账号|
+|pwd	|String	|是	|密码，见特别说明1|
+|tname	|String|	是|	模板名称|
+|type	|String	|是	|模板类型(TXT,WAV)WAV-语音通知，TXT-支持语音验证码
+|tcontent	|String	|是	|1、WAV类型将音频文件内容base64编码上传， 音频文件格式仅支持采用 pcm 编码的 wav 格式音频文件，比特率：16位，音频采样率： 8000（单声道）、44100（立体声） ；请将音频文件控制在 1 分钟以内，大小控制在 8 MB以内；2、TXT类型支持验证码，预留验证码变量位置。您本次登录平台验证码为：{验证码}，两分钟内有效。|
+|timestamp	|String	|是|	时间戳|
+|lang	|String|	是	|语言代码，TXT时使用，目前只支持英文|
+
+●语言代码
+
+| code	|说 明 |
+| ------- | ------- |
+|zh	|中文|
+|en	|英文|
+|es|	西语|
+
+特别说明1：
+密文传输加密规则：
+pwd = MD5(spid + 固定字符串(00000000) + pwd(明文) + timestamp), timestamp请传当前发送时间，否则可能超过有效期，校验不通过。
+#### 1.1.4 返回字段：
+
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+|spid|	String	|发送账号|
+|status	|String	|提交状态（参考提交状态错误码对照表）|
+|tcode	|String	|模板编码|
+
+#### 1.1.5 返回示例：
+```
+{
+    "spid": "XXX",
+    "tcode": "code10000152",
+    "status": "0"
 }
 ```
 
+●base64编码转换示例代码（文件内容转base64编码）
+```
+package com;
+import cn.hutool.core.codec.Base64;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+public class Test {
+    public static void main(String[] args) {
+        File f = new File("c:\\tmp\\2.m4a");
+        System.out.println(file2Base64(f));
+    }
+    public static String file2Base64(File file) {
+        if(file==null) {
+            return null;
+        }
+        String base64 = null;
+        FileInputStream fin = null;
+        try {
+            fin = new FileInputStream(file);
+            byte[] buff = new byte[fin.available()];
+            fin.read(buff);
+            base64 = Base64.encode(buff);
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        } finally {
+            if (fin != null) {
+                try {
+                    fin.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+        return base64;
+    }
+}
+```
 
-> #### 1.1.3 Request parameters:
+### 1.2 语音模板查询
 
-| Name| Type| Required| Description|
-|---|---|---|---|
-| spid |String| yes| sending account|
-| pwd |String| Yes| Password, see Special Note 1|
-| phones|String | Yes| SMS receiving numbers, up to 1000, separated by commas|		
-|message| 	String|Yes|SMS content (UTF-8 encoded and converted to hexadecimal) For example: Hello world, after encoding, it becomes 48656C6C6F20776F726C64|
-|timestamp 	|String|Yes|Timestamp|
-| sid 	|String|No|Custom serial number (1-24 digits + letters)|
-| senderid | 	String|No|Specify senderid to send|
-|email| 	String|No|Email address, for example: xxx.@example.com|
+#### 1.2.1 接口地址：
+http://ip:port/voice/template/state/v3
+#### 1.2.2 请求示例：
+POST 请求   JSON格式
+```
+{
+    "spid":"XXX",
+    "pwd":"XXX",
+    "tcode":"code10000152",
+    "timestamp":"1658199144"
+}
+```
+#### 1.2.3 请求参数：
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+|spid	|String	|是	|发送账号
+|pwd	|String|	是|	密码
+|tcode	|String	|是	|模板编码
+|timestamp|	String	|是|	时间戳
 
-Special Note 1:
-Ciphertext transmission encryption rules:
-pwd = MD5( spid + fixed string (00000000) + pwd (plain text) + timestamp), please enter the current sending time for timestamp, otherwise it may exceed the validity period and fail the verification.
-> #### 1.1.4 Return fields:
+#### 1.2.4 返回字段：
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+|spid|	String|	发送账号
+|status	|String|	提交状态（参考提交状态错误码对照表）
+|desc	|String	|状态描述
+|auditstatus|	String	|审核状态 1-审核通过 2-审核不通过 3-审核中 4-禁用
+|tcode|	String|	模板编码
+lang	|String|	语言代码
 
-|Name| 	Type|Description|
-|---|---|---|
-| spid 	|String|Sending account|
-|status 	|String|Submission status (refer to the submission status error code comparison table)|
-|desc 	|String|Status description|
-| sid 	|String|Custom serial number|
-|results| 	String|Returns the serial number and number comparison set|
+#### 1.2.5 返回示例：
+```
+{
+    "spid": "XXX",
+    "tcode": "code10000152",
+    "auditstatus":"3",
+    "lang": "en",
+    "status": "0"
+}
+```
+
+### 1.3 语音发起呼叫
+#### 1.3.1 接口地址：
+http://ip:port/voice/call/v3
+#### 1.3.2 请求示例：
+POST 请求   JSON格式
+```
+{
+    "spid":"XXX",
+    "pwd":"XXX",
+    "extnumber":"0062862565866",
+    "disnumber":"0062862565865",
+    "phone":"0062862565866",
+    "tcode":"code10000152",
+    "sid":"123",
+    "timestamp":"1658199144"
+}
+```
+#### 1.3.3 请求参数：
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+spid	|String	|是	|发送账号
+pwd	|String	|是	|密码
+extnumber|String	|是	|坐席号
+disnumber|String	|是	|主叫
+phone   |String	|是	|被叫
+timestamp|	String	|是|	时间戳
+sid	|String	|否	|自定义流水号（1-24位数字+字母）
+
+#### 1.3.4 返回字段：
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+spid	|String	|发送账号
+status	|String	|提交状态（参考提交状态错误码对照表）
+desc	|String|	状态描述
+sid	|String	|自定义流水号
+phone|String	|客户号码
+
+
+
+#### 1.3.5 返回示例：
+```
+{
+    "phone": "0062862565866"
+    "sid": "123",
+    "spid": "XXX",
+    "desc": "发送成功",
+    "status": "0"
+}
+```
+### 1.4 语音发起挂断
+#### 1.4.1 接口地址：
+http://ip:port/voice/hangup/v3
+#### 1.4.2 请求示例：
+POST 请求   JSON格式
+```
+{
+    "spid":"XXX",
+    "pwd":"XXX",
+    "extnumber":"0062862565866",
+    "phone":"006210000152",
+    "timestamp":"1658199144"
+}
+```
+#### 1.4.3 请求参数：
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+spid	|String	|是	|发送账号
+pwd	|String	|是	|密码
+extnumber|	String	|是	|坐席号
+phone|String	|是	|客户号码
+timestamp|	String	|是|	时间戳
+
+
+#### 1.4.4 返回字段：
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+spid	|String	|发送账号
+status	|String	|提交状态（参考提交状态错误码对照表）
+desc	|String|	状态描述
+
+
+#### 1.4.5 返回示例：
+```
+{
+    "sid": "123",
+    "spid": "XXX",
+    "desc": "挂断成功",
+    "status": "0"
+}
+```
+
+### 1.5 语音通知模板发送
+#### 1.5.1 接口地址：
+http://ip:port/voice/sendnotice/v3
+#### 1.5.2 请求示例：
+POST 请求   JSON格式
+```
+{
+    "spid":"XXX",
+    "pwd":"XXX",
+    "phones":"0062862565898,0062862565866",
+    "tcode":"code10000152",
+    "sid":"123",
+    "timestamp":"1658199144"
+}
+```
+#### 1.5.3 请求参数：
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+spid	|String	|是	|发送账号
+pwd	|String	|是	|密码
+phones|	String	|是	|短信接收号码,最大1000条,英文逗号分割
+tcode	|String	|是	|模板编码
+timestamp|	String	|是|	时间戳
+sid	|String	|否	|自定义流水号（1-24位数字+字母）
+
+#### 1.5.4 返回字段：
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+spid	|String	|发送账号
+status	|String	|提交状态（参考提交状态错误码对照表）
+desc	|String|	状态描述
+sid	|String	|自定义流水号
+results	|String	|返回流水号和号码对照集合
 
 results
 
-|Name| 	Type|Description|
-|---|---|---|
-|phone| 	String|Mobile phone number|
-| msgid | 	String|Serial number|
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+phone	|String	|手机号码
+callid	|String	|流水号
 
-> #### 1.1.5 Return example:
-
+#### 1.5.5 返回示例：
 ```
 {
-"results": [
-{
-" msgid ": "5180132024926408402",
-"phone": "0062862565898"
-},
-{
-" msgid ": "5180132024926408403",
-"phone": "0062862565866"
-}
-],
-" sid ": "123",
-" spid ": "XXX",
-"desc": "Sent successfully",
-"status": "0"
-}
-   
-```
-### 2.1 SMS backfill
-> #### 2.1.1 Interface address:
-http://ip:port/sms/fallback/v3
-> #### 2.1.2 Request example:
-
-POST request JSON format
-
-```
-{
-" spid ":"XXX",
-" pwd ":"XXX",
-"phone":"0062862565898",
-"msgid":"123",
-"timestamp":"1658199144"
+    "results": [
+        {
+            "callid": "5180132024926408402",
+            "phone": "0062862565898"
+        },
+        {
+            "callid": "5180132024926408403",
+            "phone": "0062862565866"
+        }
+    ],
+    "sid": "123",
+    "spid": "XXX",
+    "desc": "发送成功",
+    "status": "0"
 }
 ```
-
-
-> #### 2.1.3 Request parameters:
-
-| Name| Type| Required| Description|
-|---|---|---|---|
-| spid | String | Yes | Sending account |
-| pwd | String | Yes | Password |
-|timestamp | String | yes | timestamp |
-| msgid | String | Yes | Send the returned sequence of submission |
-|phone | String | No | Number (one of the two must be filled in) |
-
-
-Special Note 1:
-Ciphertext transmission encryption rules:
-pwd = MD5( spid + fixed string (00000000) + pwd (plain text) + timestamp), please enter the current sending time for timestamp, otherwise it may exceed the validity period and fail the verification.
-> #### 2.1.4 Return fields:
-
-|Name| 	Type|Description|
-|---|---|---|
-| spid 	|String|Sending account|
-|status 	|String|Submission status (refer to the submission status error code comparison table)|
-
-> #### 2.1.5 Return example:
-
+### 1.6 语音通知文件发送
+#### 1.6.1 接口地址：
+http://ip:port/voice/sendfile/v3
+#### 1.6.2 请求示例：
+POST 请求   JSON格式
 ```
 {
-" spid ": "XXX",
-"status": "0"
-}
-   
-```
-### 3.1 Balance Query
-
-> #### 3.1.1 Interface address:
-http://ip:port/sms/balance/v3
-> #### 3.1.2 Request example:
-POST request JSON format
-
-```
-{
-" spid ":"XXX",
-" pwd ":"XXX",
-"timestamp":"0901203005"
+    "spid":"XXX",
+    "pwd":"XXX",
+    "phone":"0062862565898",
+    "url":"http://127.0.0.1:8888/abc.wav",
+    "sid":"123",
+    "timestamp":"1658199144"
 }
 ```
+#### 1.6.3 请求参数：
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+spid	|String	|是	|发送账号
+pwd	|String	|是	|密码
+phone   |String	|是	|客户号码
+url|String	|是	|语音文件地址URL
+timestamp|	String	|是|	时间戳
+sid	|String	|否	|自定义流水号（1-24位数字+字母）
+
+#### 1.6.4 返回字段：
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+spid	|String	|发送账号
+status	|String	|提交状态（参考提交状态错误码对照表）
+desc	|String|	状态描述
+sid	|String	|自定义流水号
+phone|String	|客户号码
 
 
-> #### 3.1.3 Request parameters:
 
-| Name| Type| Required| Description|
-|---|---|---|---|
-| spid 	|String|Yes|Sending account|
-| pwd 	|String|Yes|Password|
-|timestamp| 	String|Yes|Timestamp|
-
-> #### 3.1.4 Return fields:
-
-|Name 	|Type|Description|
-|---|---|---|
-| spid 	|String|Sending account|
-|status 	|String|Submission status|
-|balance| 	String|Balance (number of items)|
-
-> #### 3.1.5 Return example:
-
+#### 1.6.5 返回示例：
 ```
 {
-" spid ":"XXX",
-"status":"0",
-"balance":"9999"
+    "phone": "0062862565866"
+    "sid": "123",
+    "spid": "XXX",
+    "desc": "发送成功",
+    "status": "0"
 }
 ```
-
-
-### 4.1 Receipt Push
-
-> #### 4.1.1 Interface address:
-http://ip:port/sms/rptrecevie (receiver please provide)
-> #### 4.1.2 Request example:
-POST request JSON format
-
+### 1.7 语音验证码模板发送
+#### 1.7.1 接口地址：
+http://ip:port/voice/sendotp/v3
+#### 1.7.2 请求示例：
+POST 请求   JSON格式
 ```
 {
-	" errcode ": "DELIVRD",
-	" msgid ": "XXX",
-	"phone": "0062862565898",
-	"price": {
-		"currency": "RMB",
-		" unitprice ": "0.006"
-	},
-	" sid ": "123",
-	" spid ": "XXX",
-	"total": "1"
+    "spid":"XXX",
+    "pwd":"XXX",
+    "phone":"0062862565898",
+    "tcode":"code10000152",
+    "vcode":"123456",
+    "sid":"123",
+    "timestamp":"1658199144"
 }
 ```
+#### 1.7.3 请求参数：
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+spid	|String	|是	|发送账号
+pwd	|String	|是	|密码
+phone	|String|	是|	短信接收号码,单个号码
+tcode	|String	|是	|模板编码（必须配合模板编码，且模板为TXT类型）
+vcode	|String	|是	|4-8位数字，124564  
+timestamp	|String|	是|	时间戳
+sid	|String	|否	|自定义流水号（1-24位数字+字母）
 
+#### 1.7.4 返回字段：
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+spid	|String|	发送账号
+status	|String|	提交状态（参考提交状态错误码对照表）
+desc	|String	|状态描述
+sid	|String|	自定义流水号
+results	|String	|返回流水号和号码对照集合
 
+results
 
-> #### 4.1.3 Request parameters:
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+phone	|String	|手机号码
+callid	|String	|流水号
 
-| Name| Type| Required| Description|
-|---|---|---|---|
-| spid | 	String|Yes|Sending account|
-| msgid 	|String|Yes|Return serial number|
-|phone 	|String|Yes|Mobile phone number|
-| errcode | 	String|Yes|Receipt error code (refer to the Receipt Report Error Code Comparison Table)|
-| sid 	|String|No|Custom serial number|
-|total| 	String| is|total number|
-|price 	|String|Yes|price|
-
-price
-|Name 	|Type|Description|
-|---|---|---|
-| unitprice 	|String|unitprice|
-| urrency 	|String|Currency|
-
-### 4.2 Uplink push
-
-> #### 4.2.1 Interface address:
-http://ip:port/sms/morecevie (Please provide by the recipient)
-> #### 4.2.2 Request example:
-POST request JSON format
-
+#### 1.7.5 返回示例：
 ```
 {
-	" spid ": "XXX",
-	"total": "2",
-	" mos ": [{
-		" spno ": "1065033",
-		"message": "OK",
-		"phone": "0062862565898",
-"msgid":"432123432523412"
-		}, {
-		" spno ": "10650331",
-		"message": "THANK YOU",
-		"phone": "0062862565899",
-"msgid":"432123432523413"
-		}]
+    "results": [
+        {
+            "callid": "5180132024926408402",
+            "phone": "0062862565898"
+        },
+        {
+            "callid": "5180132024926408403",
+            "phone": "0062862565866"
+        }
+    ],
+    "sid": "123",
+    "spid": "XXX",
+    "desc": "发送成功",
+    "status": "0"
 }
-
 ```
-
-
-
-> #### 4.2.3 Request parameters:
-
-| Name| Type| Required| Description|
-|---|---|---|---|
-| spid | 	String|Yes|Sending account|
-| total|String | 	Yes|total number|
-| mos|json | 	yes | upline detail |
-
-
-mos
-| Name| Type| Required| Description|
-|---|---|---|---|
-|message| 	String|Yes|Content|
-| phone|String | 	Yes|mobile phone number|
-| spno|String | 	Yes|Channel number|
-| msgid|String | 	Yes|Serial number|
-
-
-
-### 5.1 Number Detection Interface
-
-> #### 5.1.1 Interface address:
-http://ip:port/sms/phonenumber/check/v3
-> #### 5.1.2 Request example:
-
-POST request JSON format
-
-`{`
-`" spid ":"XXX ",`
-`" pwd ":"XXX ",`
-`"phone":"006211111111",`
-`"timestamp":"0901203005"`
-`}`
-
-> #### 5.1.3 Request parameters:
-
-| Name| Type| Required| Description|
-|---|---|---|---|
-| spid 	String|Yes|Sending account|
-| pwd | 	String|Yes|Password, see Special Note 1:|
-|timestamp| 	String|Yes|Timestamp|
-|phone| 	String|Yes|Detection number|
-
-Special Note 1:
-Ciphertext transmission encryption rules:
-pwd = MD5( spid + fixed string (00000000) + pwd (plain text) + timestamp), please enter the current sending time for timestamp, otherwise it may exceed the validity period and fail the verification.
-> #### 5.1.4 Return fields:
-
-|Name 	|Type|Description|
-|---|---|---|
-| spid 	|String|Sending account|
-| msgid 	|String|Return serial number|
-|status| 	String|Submission status (refer to the submission status error code comparison table)|
-|des| 	String|Status description|
-
-> #### 5.1.5 Return example:
-
+### 1.8 语音动参模板发送
+#### 1.8.1 接口地址：
+http://ip:port/voice/senddyn/v3
+#### 1.8.2 请求示例：
+POST 请求   JSON格式
 ```
 {
-	" msgid ": "5180132024926408402",
-	" spid ": "TESTHZ",
-	"status": "0",
-	"des": "ACCEPTD"
+    "spid":"XXX",
+    "pwd":"XXX",
+    "phone":"0062862565898",
+    "tcode":"code10000152",
+    "tpram":{"name":"yintong","age":"18"},
+    "sid":"123",
+    "timestamp":"1658199144"
+}
+```
+#### 1.8.3 请求参数：
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+spid	|String	|是	|发送账号
+pwd	|String	|是	|密码
+phone	|String|	是|	短信接收号码,单个号码
+tcode	|String	|是	|模板编码（必须配合模板编码，且模板为TXT类型）  
+tpram	|map    |否	|变量  { “key1”：“value1“，“key2”：“value2“}}
+timestamp	|String|	是|	时间戳
+sid	|String	|否	|自定义流水号（1-24位数字+字母）
+
+#### 1.8.4 返回字段：
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+spid	|String|	发送账号
+status	|String|	提交状态（参考提交状态错误码对照表）
+desc	|String	|状态描述
+sid	|String|	自定义流水号
+results	|String	|返回流水号和号码对照集合
+
+results
+
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+phone	|String	|手机号码
+callid  |String	|流水号
+
+#### 1.8.5 返回示例：
+```
+{
+    "results": [
+        {
+            "callid": "5180132024926408402",
+            "phone": "0062862565898"
+        },
+        {
+            "callid": "5180132024926408403",
+            "phone": "0062862565866"
+        }
+    ],
+    "sid": "123",
+    "spid": "XXX",
+    "desc": "发送成功",
+    "status": "0"
 }
 ```
 
+### 1.9 回执地址配置
+#### 1.9.1 接口地址：
+http://ip:port/voice/callback/v3
+#### 1.9.2 请求示例：
+POST 请求   JSON格式
+```
+{
+    "spid":"XXX",
+    "pwd":"XXX",
+    "voicecallback":"http://ip:port/voice/callback",
+    "timestamp":"0901203005"
+}
+```
+#### 1.9.3 请求参数：
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+spid	|String|	是|	发送账号
+pwd	|String	|是	|密码
+voicecallback	|String	|是	|回执地址
+timestamp|	String	|是	|时间戳
+
+#### 1.9.4 返回字段：
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+spid	|String	|发送账号
+status	|String	|提交状态
+
+#### 1.9.5 返回示例：
+```
+{
+    "spid":"XXX",
+    "status":"0",
+}
+
+```
 
 
-### 6.1 Number detection status query interface
+### 1.10 语音明细推送
+#### 1.10.1 接口地址：
+http://ip:port/voice/callback（请接收方提供，可以接口修改也可人工配置）
+#### 1.10.2 请求示例：
+POST 请求   JSON格式
+```
+{
+    "spid": "XXX",
+    "extnumber":"100032030",
+    "disnumber":"5294187456",
+    "callnumber":"076986789012",
+    "starttime":"2023-06-22 21:23:07",
+    "answertime":"",
+    "endtime":"2023-06-22 21:23:08",
+    "duration":1,
+    "billsec":0,
+    "recordfile":"nil",
+    "serverip":"119.8.185.241",
+    "context":"callout",
+    "method":"2",
+    "uuid":"r-UtsZipPwa7IQBdBmjImc4VuP6RrJSB",
+    "customuuid":"0"
+}
+```
 
-> #### 6.1.1 Interface address:
-http://ip:port/sms/phonenumber/query/v3
-> #### 6.1.2 Request example:
-POST request JSON format
+#### 1.10.3 请求参数：
+
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+|spid|String	|是	|发送账号
+|extnumber|String	|是	|坐席号
+|disnumber|String	|是	|主叫号码
+|callnumber|String	|是	|被叫号码
+|starttime|String|	是|	呼叫时间
+|answertime|String	|否	|接通时间
+|endtime|String|	否|	挂机时间
+|duration|String|	否|	接通等待时长
+|billsec|String|	否|	通话时长
+|recordfile|String|	否|	录音文件名
+|serverip|String|	否|	系统 ip
+|context|String|	否|	呼叫方向 callin 呼入 callout 呼出
+|method|String|	否|	拨打方式 2 手拨 3 接口拨打
+|uuid|String|	否|	通话 uuid
+|customuuid|String|	否|	客户自定义参数
+
+### 1.11 语音余额查询
+#### 1.11.1 接口地址：
+http://ip:port/voice/balance/v3
+#### 1.11.2 请求示例：
+POST 请求   JSON格式
+```
+{
+    "spid":"XXX",
+    "pwd":"XXX",
+    "timestamp":"0901203005"
+}
+```
+#### 1.11.3 请求参数：
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+|spid	|String	|是|	发送账号|
+|pwd	|String	|是	|密码|
+|timestamp	|String|	是	|时间戳|
+
+#### 1.11.4 返回字段：
+|名称	|类型	|说明|
+| ------- | ------- |------- |
+|spid|	String|	发送账号|
+|status	|String|	提交状态|
+|balance|	String|	余额（秒）|
+
+#### 1.11.5 返回示例：
 
 ```
 {
-" spid ":"XXX",
-" pwd ":"XXX",
-"phone":"0062862565898",
-"msgid":"123",
-"beginTime":"2022-02-13 00:00:00",
-"endTime":"2022-02-25 23:59:59"
+    "spid":"XXX",
+    "status":"0",
+    "balance":"9999"
 }
-```
-
-
-> #### 6.1.3 Request parameters:
-
-| Name| Type| Required| Description|
-|---|---|---|---|
-| spid 	|String|Yes|Sending account|
-| pwd | 	String|Yes|Password|
-|timestamp| 	String|No|Timestamp (must be transmitted when the password is encrypted)|
-|phone| 	String|No|Detection number|
-| msgid 	|String|No|Serial number (response during detection)|
-| begintime 	|String|Yes|Start time|
-| endtime | 	String|Yes|End time|
-| currentpage | 	String|No|Current page (default is 1 if not passed)|
-|size| 	String|No|Number of entries per page (default is 20 if not specified)|
-
-Special Note 1:
-Ciphertext transmission encryption rules:
-pwd = spid + fixed string (00000000) + pwd (plain text) + timestamp, then MD5 encrypted.
-Please pass the current sending time as the timestamp, otherwise it may exceed the validity period and fail the verification.
-
-> #### 6.1.4 Return fields:
-
-|Name| 	Type|Description|
-|---|---|---|
-|success 	| boolean 	|query status|
-|message 	|String return description|
-|result 	|String|Return object|
-
-Result
-| Name| Type| Description|
-|---|---|---|
-|current 	|int|Current page|
-|total| 	int|total|
-|size| 	int|Number of entries per page|
-|records| 	list|query result set|
-
-records
-| Name| Type| Description|
-|---|---|---|
-|phone 	|String|number|
-| msgid 	|String|serial number|
-|status 	|String|Detection status|
-| statusdes 	|String status description|
-| checktime 	|String|Check time|
-
-> #### 6.1.5 Return example:
-
-```
-{
-	"message": "Success",
-	"result": {
-		"current": 1,
-		"records": [{
-			" checktime ": "2022-02-18 15:03:49",
-			"phone": "006281238967146",
-			"msgid": "8150316007295224508",
-			"status": 0,
-			"statusdes": "222"
-		}, {
-			"checktime": "2022-02-18 14:33:48",
-			"phone": "006281238967146",
-			"msgid": "8143347007809635195",
-			"status": -1,
-			"statusdes": "检测中"
-		}],
-		"size": 20,
-		"total": 2
-	},
-	"success": true
-}
-```
-
-
-status detection status
-|Status| 	Description|
-|---|---|
-|0| 	The called party is ringing|
-|-1| 	|Checking|
-|1 	|The called party answered the call|
-|404| 	No number|
-|-7 	|User busy|
-|-8| 	Shutdown|
-|-9| 	Not in service area|
-|-80| 	Temporarily unavailable|
-### 7.1 Error code table
-
-> #### 7.1.1 Submission Status Error Code Comparison Table
-
-|Error status 	|Error description|
-|---|---|
-|0/ACCEPTD 	|Submission successful|
-|-1 	|Wrong account or password|
-|-2 	|Illegal number exists|
-|-3 	| Deduction failed |
-|-4 	|Number is empty|
-|-5 	|Content is empty|
-|-6 	|Unsigned|
-|-7 	|Channel allocation error|
-|-8 	|Insufficient balance|
-|-9 	|Duplicate number|
-|-10 	|Number is empty|
-|-11 	|The number of sending times is limited|
-|-12 	|Illegal request IP|
-|-13 	|Command error|
-|-14 	|Custom transaction error (1-24 digits + letters)|
-|-15 	|Wrong time range|
-|-16| 	Wrong encryption password|
-|-100| 	Unknown error|
-
-> #### 7.1.2 Receipt Report Error Code Comparison Table
-
-|Error status|Error description|
-|---|---|
-|0/DELIVRD 	|SMS sent to mobile phone|
-|EXPIRED 	|SMS expired|
-|DELETED 	|The message was deleted|
-|UNDELIV 	|UNDELIV|
-|UNKNOWN 	| Status unknown|
-|REJECTD 	|SMS rejected|
-|ACCEPTD 	|API interface message received|
-|REJECTD 	|API interface message rejected|
-
-### 8.1, JAVA call sending example
-
-
-```
-import com.alibaba .fastjson.JSON ;
-
-import java.io.BufferedReader ;
-import java.io.IOException ;
-import java.io.InputStream ;
-import java.io.InputStreamReader ;
-import java.net.HttpURLConnection ;
-import java.net.URL;
-import java.security .MessageDigest ;
-import java.security.NoSuchAlgorithmException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Vector;
-import javax.net.ssl.HostnameVerifier;
-import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLSession;
-/**
- *
- * @ClassName: SmsSendDemo
- * @Description: 发送代码示例
- * @Copyright: Copyright (c) 2010
- * @date 2020-8-27 下午04:58:40
- * @version V1.0
- */
-public class SmsSendDemo {
-    static final String CIPHER = "00000000";
-    public static void main(String[] args) {
-        String formats = "yyyyMMddHHmmss";
-        String msg = "Hello world";
-        String phone = "0062812565888";
-        String url = "http://xx.xx.xx.xx:port/sms/send/v3";
-        String spid = "CHTEST";
-        String pwd = "123456";
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
-        String currenttime = sdf.format(new Date());
-        try {
-            String unixtime = Date2TimeStamp(currenttime, formats);
-            String md5pwd = encryptPwd(spid, pwd, unixtime);
-            String newmsg = encodeHex(msg.getBytes("UTF-8"));
-            HttpRequester request = HttpRequester.INS;
-
-            Map<String, String> map = new HashMap<String, String>();
-            map.put("spid",spid);
-            map.put("pwd",md5pwd);
-            map.put("phones",phone);
-            map.put("message",newmsg);
-            map.put("timestamp",unixtime);
-
-            String str = JSON.toJSONString(map);
-            System.out.println(str);
-
-            Map<String, String> propertys = new HashMap<String, String>();
-            propertys.put("content-type", "application/json");
-            //HttpRespons hr1 = request.send(str, "POST", null, propertys, "", "UTF-8");
-            //String res = hr1.getContent();
-            //System.out.println(res);
-        }
-        catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    public static final String encodeHex(byte[] bytes) {
-        char[] Digit = {'0',
-                '1',
-                '2',
-                '3',
-                '4',
-                '5',
-                '6',
-                '7',
-                '8',
-                '9',
-                'A',
-                'B',
-                'C',
-                'D',
-                'E',
-                'F'};
-
-        char[] ob = new char[bytes.length * 2];
-        for (int i = 0; i < bytes.length; i++) {
-            ob[i * 2] = Digit[(bytes[i] >>> 4) & 0X0F];
-            ob[i * 2 + 1] = Digit[bytes[i] & 0X0F];
-        }
-        return new String(ob);
-    }
-    public static String Date2TimeStamp(String dateStr, String format) {
-        try {
-            SimpleDateFormat sdf = new SimpleDateFormat(format);
-            return String.valueOf(sdf.parse(dateStr).getTime() / 1000);
-        }
-        catch (Exception e) {
-            e.printStackTrace();
-        }
-        return "";
-    }
-    public static String encryptPwd(String user, String password, String timestamp) {
-        try {
-            String passwordStr = user.toUpperCase() + CIPHER + password + timestamp;
-            // 对密码进行加密
-            return getMD5Str(passwordStr);
-        }
-        catch (Exception e) {
-            return password;
-        }
-    }
-    private static String getMD5Str(String str) {
-        MessageDigest messageDigest;
-        try {
-            messageDigest = MessageDigest.getInstance("MD5");
-            messageDigest.reset();
-            messageDigest.update(str.getBytes());
-        }
-        catch (NoSuchAlgorithmException e) {
-            return null;
-        }
-        byte[] byteArray = messageDigest.digest();
-        StringBuilder md5StrBuff = new StringBuilder();
-        for (byte b : byteArray) {
-            if (Integer.toHexString(0xFF & b).length() == 1) {
-                md5StrBuff.append("0").append(Integer.toHexString(0xFF & b));
-            } else {
-                md5StrBuff.append(Integer.toHexString(0xFF & b));
-            }
-        }
-        return md5StrBuff.toString();
-    }
-    public enum HttpRequester {
-        INS;
-        public HttpRespons send(String urlString,
-                                String method,
-                                Map<String, String> parameters,
-                                Map<String, String> propertys,
-                                String json,
-                                String encode) throws IOException {
-            HttpURLConnection urlConnection = null;
-            boolean isjson = false;
-            if (method.equalsIgnoreCase("GET") && parameters != null) {
-                StringBuilder param = new StringBuilder(64);
-                int i = 0;
-                for (String key : parameters.keySet()) {
-                    if (i == 0){
-                        param.append("?");
-                    }
-                    else{
-                        param.append("&");
-                    }
-                    param.append(key).append("=").append(parameters.get(key));
-                    i++;
-                }
-                urlString += param;
-            }
-            URL url = new URL(urlString);
-            if ("https".equalsIgnoreCase(url.getProtocol())) {
-                try {
-                    trustAllHttpsCertificates();
-                }
-                catch (Exception e) {
-                    System.out.println(e.getMessage());
-                }
-                HttpsURLConnection.setDefaultHostnameVerifier(hv);
-            }
-            urlConnection = (HttpURLConnection) url.openConnection();
-            urlConnection.setRequestMethod(method);
-            urlConnection.setDoOutput(true);
-            urlConnection.setDoInput(true);
-            urlConnection.setUseCaches(false);
-            urlConnection.setRequestMethod(method);
-            urlConnection.setConnectTimeout(10 * 1000);
-            urlConnection.setReadTimeout(10 * 1000);
-            if (propertys != null){
-                for (String key : propertys.keySet()) {
-                    if ("application/json".equals(propertys.get(key))
-                            || "application/json;charset=utf-8".equals(propertys.get(key))) {
-                        isjson = true;
-                    }
-                    urlConnection.addRequestProperty(key, propertys.get(key));
-                }
-            }
-            urlConnection.addRequestProperty("Connection", "close");
-            if (method.equalsIgnoreCase("POST") && parameters != null) {
-                StringBuilder param = new StringBuilder(64);
-                for (String key : parameters.keySet()) {
-                    param.append("&");                param.append(key).append("=").append(parameters.get(key));
-                }
-                if (isjson) {                urlConnection.getOutputStream().write(json.getBytes());
-                } else {                  urlConnection.getOutputStream().write(param.toString().getBytes());
-                }
-                urlConnection.getOutputStream().flush();
-                urlConnection.getOutputStream().close();
-            }
-            return this.makeContent(urlString, urlConnection, encode);
-        }
-        HostnameVerifier hv = new HostnameVerifier() {
-            public boolean verify(String urlHostName, SSLSession session) {
-                System.out.println("Warning: URL Host: "
-                        + urlHostName
-                        + " vs. "
-                        + session.getPeerHost());
-                return true;
-            }
-        };
-        private static void trustAllHttpsCertificates() throws Exception {
-            javax.net.ssl.TrustManager[] trustAllCerts = new javax.net.ssl.TrustManager[1];
-            javax.net.ssl.TrustManager tm = new miTM();
-            trustAllCerts[0] = tm;
-            javax.net.ssl.SSLContext sc = javax.net.ssl.SSLContext.getInstance("SSL");
-            sc.init(null, trustAllCerts, null);       javax.net.ssl.HttpsURLConnection.setDefaultSSLSocketFactory(sc.getSocketFactory());
-        }
-        static class miTM implements javax.net.ssl.TrustManager, javax.net.ssl.X509TrustManager {
-            public java.security.cert.X509Certificate[] getAcceptedIssuers() {
-                return null;
-            }
-            public boolean isServerTrusted(java.security.cert.X509Certificate[] certs) {
-                return true;
-            }
-            public boolean isClientTrusted(java.security.cert.X509Certificate[] certs) {
-                return true;
-            }
-            public void checkServerTrusted(java.security.cert.X509Certificate[] certs,
-                                           String authType)
-                    throws java.security.cert.CertificateException {
-                return;
-            }
-            public void checkClientTrusted(java.security.cert.X509Certificate[] certs,
-                                           String authType)
-                    throws java.security.cert.CertificateException {
-                return;
-            }
-        }
-
-        private HttpRespons makeContent(String urlString,
-                                        HttpURLConnection urlConnection,
-                                        String encode) throws IOException {
-            HttpRespons httpResponser = new HttpRespons();
-            BufferedReader bufferedReader = null;
-            try {
-                InputStream in = urlConnection.getInputStream();
-                bufferedReader = new BufferedReader(new InputStreamReader(in));
-                httpResponser.contentCollection = new Vector<String>();
-                StringBuilder temp = new StringBuilder(64);
-                String line = bufferedReader.readLine();
-                while (line != null) {
-                    httpResponser.contentCollection.add(line);
-                    temp.append(line).append("\r\n");
-                    line = bufferedReader.readLine();
-                }
-                String ecod = urlConnection.getContentEncoding();
-                if (ecod == null){
-                    ecod = encode;
-                }
-                httpResponser.urlString = urlString;
-                httpResponser.defaultPort = urlConnection.getURL().getDefaultPort();
-                httpResponser.file = urlConnection.getURL().getFile();
-                httpResponser.host = urlConnection.getURL().getHost();
-                httpResponser.path = urlConnection.getURL().getPath();
-                httpResponser.port = urlConnection.getURL().getPort();
-                httpResponser.protocol = urlConnection.getURL().getProtocol();
-                httpResponser.query = urlConnection.getURL().getQuery();
-                httpResponser.ref = urlConnection.getURL().getRef();
-                httpResponser.userInfo = urlConnection.getURL().getUserInfo();
-                httpResponser.content = new String(temp.toString().getBytes(), ecod);
-                httpResponser.contentEncoding = ecod;
-                httpResponser.code = urlConnection.getResponseCode();
-                httpResponser.message = urlConnection.getResponseMessage();
-                httpResponser.contentType = urlConnection.getContentType();
-                httpResponser.method = urlConnection.getRequestMethod();
-                httpResponser.connectTimeout = urlConnection.getConnectTimeout();
-                httpResponser.readTimeout = urlConnection.getReadTimeout();
-                return httpResponser;
-            }
-            catch (IOException e) {
-                throw e;
-            }
-            finally {
-                if (bufferedReader != null) {
-                    bufferedReader.close();
-                }
-                if (urlConnection != null) {
-                    urlConnection.disconnect();
-                }
-            }
-        }
-    }
-    static class HttpRespons {
-        String urlString;
-        int defaultPort;
-        String file;
-        String host;
-        String path;
-        int port;
-        String protocol;
-        String query;
-        String ref;
-        String userInfo;
-        String contentEncoding;
-        String content;
-        String contentType;
-        int code;
-        String message;
-        String method;
-        int connectTimeout;
-        int readTimeout;
-        Vector<String> contentCollection;
-        public String getContent() {
-            return content;
-        }
-        public String getContentType() {
-            return contentType;
-        }
-        public int getCode() {
-            return code;
-        }
-        public String getMessage() {
-            return message;
-        }
-        public Vector<String> getContentCollection() {
-            return contentCollection;
-        }
-        public String getContentEncoding() {
-            return contentEncoding;
-        }
-        public String getMethod() {
-            return method;
-        }
-        public int getConnectTimeout() {
-            return connectTimeout;
-        }
-        public int getReadTimeout() {
-            return readTimeout;
-        }
-        public String getUrlString() {
-            return urlString;
-        }
-        public int getDefaultPort() {
-            return defaultPort;
-        }
-        public String getFile() {
-            return file;
-        }
-        public String getHost() {
-            return host;
-        }
-        public String getPath() {
-            return path;
-        }
-        public int getPort() {
-            return port;
-        }
-        public String getProtocol() {
-            return protocol;
-        }
-        public String getQuery() {
-            return query;
-        }
-        public String getRef() {
-            return ref;
-        }
-        public String getUserInfo() {
-            return userInfo;
-        }
-    }
-}
-
 ```
