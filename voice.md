@@ -156,7 +156,6 @@ POST 请求   JSON格式
     "extnumber":"0062862565866",
     "disnumber":"0062862565865",
     "phone":"0062862565866",
-    "tcode":"code10000152",
     "sid":"123",
     "timestamp":"1658199144"
 }
