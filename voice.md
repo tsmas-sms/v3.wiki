@@ -582,3 +582,66 @@ POST 请求   JSON格式
     "balance":"9999"
 }
 ```
+### 1.12 语音明细查询
+#### 1.12.1 接口地址：
+http://ip:port/voice/detail/query
+#### 1.12.2 请求示例：
+POST 请求   JSON格式
+```
+{
+    "spid":"XXX",
+    "pwd":"XXX",
+    "callid":"5180132024926408402",
+    "timestamp":"1658199144"
+}
+```
+#### 1.12.3 请求字段：
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+|spid	|String	|是|	发送账号|
+|pwd	|String	|是	|密码|
+|timestamp	|String|	是	|时间戳|
+|callid |String|	是	|流水号|
+
+
+
+#### 1.12.4 返回字段：
+
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+|spid|String	|是	|发送账号
+|extnumber|String	|是	|坐席号
+|disnumber|String	|是	|主叫号码
+|callnumber|String	|是	|被叫号码
+|starttime|String|	是|	呼叫时间
+|answertime|String	|否	|接通时间
+|endtime|String|	否|	挂机时间
+|duration|String|	否|	接通等待时长
+|billsec|String|	否|	通话时长
+|recordfile|String|	否|	录音文件名
+|serverip|String|	否|	系统 ip
+|context|String|	否|	呼叫方向 callin 呼入 callout 呼出
+|method|String|	否|	拨打方式 2 手拨 3 接口拨打
+|uuid|String|	否|	通话 uuid
+|customuuid|String|	否|	客户自定义参数
+```
+#### 1.12.5 返回示例：
+```
+{
+    "spid": "XXX",
+    "extnumber":"100032030",
+    "disnumber":"5294187456",
+    "callnumber":"076986789012",
+    "starttime":"2023-06-22 21:23:07",
+    "answertime":"",
+    "endtime":"2023-06-22 21:23:08",
+    "duration":1,
+    "billsec":0,
+    "recordfile":"nil",
+    "serverip":"119.8.185.241",
+    "context":"callout",
+    "method":"2",
+    "uuid":"r-UtsZipPwa7IQBdBmjImc4VuP6RrJSB",
+    "customuuid":"0"
+}
+```
