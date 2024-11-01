@@ -523,6 +523,7 @@ POST 请求   JSON格式
     "context":"callout",
     "method":"2",
     "uuid":"r-UtsZipPwa7IQBdBmjImc4VuP6RrJSB",
+    "fileurl":"http://funvoip.com:8000/api/v1/call/record/file/20221029210515_50963088514_10004560179.mp3",
     "customuuid":"0"
 }
 ```
@@ -545,6 +546,7 @@ POST 请求   JSON格式
 |context|String|	否|	呼叫方向 callin 呼入 callout 呼出
 |method|String|	否|	拨打方式 2 手拨 3 接口拨打
 |uuid|String|	否|	通话 uuid
+|fileurl|String|	否|	录音在线url地址
 |customuuid|String|	否|	客户自定义参数
 
 ### 1.11 语音余额查询
@@ -621,8 +623,9 @@ POST 请求   JSON格式
 |recordfile|String|	否|	录音文件名
 |serverip|String|	否|	系统 ip
 |context|String|	否|	呼叫方向 callin 呼入 callout 呼出
-|method|String|	否|	拨打方式 2 手拨 3 接口拨打
-|uuid|String|	否|	通话 uuid
+|method|String|	        否|     拨打方式 2 手拨 3 接口拨打
+|uuid|String|	        否|	通话 uuid
+|fileurl|String|	否|	录音在线url地址
 |customuuid|String|	否|	客户自定义参数
 
 #### 1.12.5 返回示例：
@@ -642,6 +645,7 @@ POST 请求   JSON格式
     "context":"callout",
     "method":"2",
     "uuid":"r-UtsZipPwa7IQBdBmjImc4VuP6RrJSB",
+    "fileurl":"http://funvoip.com:8000/api/v1/call/record/file/20221029210515_50963088514_10004560179.mp3",
     "customuuid":"0"
 }
 ```
