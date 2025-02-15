@@ -10,13 +10,13 @@ POST request JSON format
 
 ```
 {
-" spid ":"XXX",
-" pwd ":"XXX",
+"spid":"XXX",
+"pwd":"XXX",
 "phones":"0062862565898,0062862565866",
 "message":"48656C6C6F20776F726C64",
 "sid":"123",
 "timestamp":"1658199144",
-" senderid ":"UNICO",
+"senderid":"UNICO",
 "email":"xxx.@example.com"
 }
 ```
@@ -61,16 +61,16 @@ results
 {
 "results": [
 {
-" msgid ": "5180132024926408402",
+"msgid": "5180132024926408402",
 "phone": "0062862565898"
 },
 {
-" msgid ": "5180132024926408403",
+"msgid ": "5180132024926408403",
 "phone": "0062862565866"
 }
 ],
-" sid ": "123",
-" spid ": "XXX",
+"sid": "123",
+"spid": "XXX",
 "desc": "Sent successfully",
 "status": "0"
 }
@@ -85,8 +85,8 @@ POST request JSON format
 
 ```
 {
-" spid ":"XXX",
-" pwd ":"XXX",
+"spid":"XXX",
+"pwd":"XXX",
 "phone":"0062862565898",
 "msgid":"123",
 "timestamp":"1658199144"
@@ -119,7 +119,7 @@ pwd = MD5( spid + fixed string (00000000) + pwd (plain text) + timestamp), pleas
 
 ```
 {
-" spid ": "XXX",
+"spid": "XXX",
 "status": "0"
 }
    
@@ -133,8 +133,8 @@ POST request JSON format
 
 ```
 {
-" spid ":"XXX",
-" pwd ":"XXX",
+"spid":"XXX",
+"pwd":"XXX",
 "timestamp":"0901203005"
 }
 ```
@@ -160,7 +160,7 @@ POST request JSON format
 
 ```
 {
-" spid ":"XXX",
+"spid":"XXX",
 "status":"0",
 "balance":"9999"
 }
@@ -176,15 +176,15 @@ POST request JSON format
 
 ```
 {
-	" errcode ": "DELIVRD",
-	" msgid ": "XXX",
+	"errcode": "DELIVRD",
+	"msgid": "XXX",
 	"phone": "0062862565898",
 	"price": {
 		"currency": "RMB",
-		" unitprice ": "0.006"
+		"unitprice": "0.006"
 	},
-	" sid ": "123",
-	" spid ": "XXX",
+	"sid": "123",
+	"spid": "XXX",
 	"total": "1"
 }
 ```
@@ -218,15 +218,15 @@ POST request JSON format
 
 ```
 {
-	" spid ": "XXX",
+	"spid": "XXX",
 	"total": "2",
-	" mos ": [{
-		" spno ": "1065033",
+	"mos": [{
+		"spno": "1065033",
 		"message": "OK",
 		"phone": "0062862565898",
 "msgid":"432123432523412"
 		}, {
-		" spno ": "10650331",
+		"spno": "10650331",
 		"message": "THANK YOU",
 		"phone": "0062862565899",
 "msgid":"432123432523413"
@@ -265,8 +265,8 @@ http://ip:port/sms/phonenumber/check/v3
 POST request JSON format
 
 `{`
-`" spid ":"XXX ",`
-`" pwd ":"XXX ",`
+`"spid":"XXX ",`
+`"pwd":"XXX ",`
 `"phone":"006211111111",`
 `"timestamp":"0901203005"`
 `}`
@@ -296,8 +296,8 @@ pwd = MD5( spid + fixed string (00000000) + pwd (plain text) + timestamp), pleas
 
 ```
 {
-	" msgid ": "5180132024926408402",
-	" spid ": "TESTHZ",
+	"msgid": "5180132024926408402",
+	"spid": "TESTHZ",
 	"status": "0",
 	"des": "ACCEPTD"
 }
@@ -314,8 +314,8 @@ POST request JSON format
 
 ```
 {
-" spid ":"XXX",
-" pwd ":"XXX",
+"spid":"XXX",
+"pwd":"XXX",
 "phone":"0062862565898",
 "msgid":"123",
 "beginTime":"2022-02-13 00:00:00",
@@ -376,7 +376,7 @@ records
 	"result": {
 		"current": 1,
 		"records": [{
-			" checktime ": "2022-02-18 15:03:49",
+			"checktime": "2022-02-18 15:03:49",
 			"phone": "006281238967146",
 			"msgid": "8150316007295224508",
 			"status": 0,
