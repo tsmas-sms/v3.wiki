@@ -44,6 +44,24 @@ POST 请求   JSON格式
     ]
 }
 
+--WABA模板发送
+{
+    "spid":"XXX",
+    "pwd":"XXX",
+    "timestamp":"1658199144",
+    "mtype":"WABA",
+    "tcode":"terangutility1",
+    "exmts":[
+        {
+            "tpram":{
+                "name":"code",
+                "age":"12"
+            },
+            "receiver":"0085244808381",
+            "sid":"CUS_ID_V3100001"
+        }
+    ]
+}
 
 ```
 
@@ -55,7 +73,7 @@ POST 请求   JSON格式
 | spid|String	|是	|发送账号|
 |pwd	|String	|是	|密码，见特别说明1|
 |timestamp	|String	|是|	时间戳|
-|mtype	|String	|是	|消息类型 SMS：短信 MAIL：邮件 VOICE：语音
+|mtype	|String	|是	|消息类型 SMS：短信 MAIL：邮件 VOICE：语音 WABA:whatsapp
 |tcode	|String	|否	|模板编码，如果模板编码不为空则按模板进行发送
 |message|String |否	|【相同】短信&邮件&语音内容发送（UTF-8编码后转16进制）例如：Hello world，经过编码后变成48656C6C6F20776F726C64 如果模板编码为空则必填|
 |senderid|String|否|	指定senderid发送，用于短信消息渠道|
