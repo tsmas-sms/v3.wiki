@@ -43,7 +43,24 @@ POST request JSON format
 }
 ]
 }
-
+--Send WABA template
+{
+    "spid":"XXX",
+    "pwd":"XXX",
+    "timestamp":"1658199144",
+    "mtype":"WABA",
+    "tcode":"terangutility1",
+    "exmts":[
+        {
+            "tpram":{
+                "name":"code",
+                "age":"12"
+            },
+            "receiver":"0085244808381",
+            "sid":"CUS_ID_V3100001"
+        }
+    ]
+}
 
 ```
 
@@ -55,7 +72,7 @@ POST request JSON format
 | spid|String 	|Yes|Sending account|
 |pwd 	|String|Yes|Password, see Special Note 1|
 |timestamp 	|String|Yes|Timestamp|
-|mtype 	|String|Yes|Message type SMS: SMS MAIL: Email VOICE: Voice
+|mtype 	|String|Yes|Message type SMS: SMS MAIL: Email VOICE: Voice WABA:whatsapp
 |tcode 	|String|No|Template code. If the template code is not empty, send according to the template.
 |message|String |No 	|[Same] SMS & email & voice content sent (UTF-8 encoded and converted to hexadecimal) For example: Hello world, after encoding, it becomes 48656C6C6F20776F726C64. Required if the template code is empty|
 |senderid|String|No| 	Specify senderid to send, used for SMS message channel|
