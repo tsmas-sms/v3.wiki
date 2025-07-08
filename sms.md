@@ -256,7 +256,7 @@ mos
 
 
 
-### 1.6 号码检测接口
+### 1.6 号码检测
 
 > #### 1.6.1 接口地址：
 http://ip:port/sms/phonenumber/check/v3
@@ -305,7 +305,7 @@ pwd = MD5(spid + 固定字符串(00000000) + pwd(明文) + timestamp), timestamp
 
 
 
-### 1.7 号码检测状态查询接口
+### 1.7 号码检测状态查询
 
 > #### 1.7.1 接口地址：
 http://ip:port/sms/phonenumber/query/v3
