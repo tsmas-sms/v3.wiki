@@ -527,7 +527,7 @@ POST request JSON format
 }
 ```
 
-#### 1.10.3 请求参数：
+#### 1.10.3 Request parameters:
 
 | Name| Type| Required| Description|
 | -| ---- |--- |----- |
