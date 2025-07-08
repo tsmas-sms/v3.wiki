@@ -348,7 +348,7 @@ Please pass the current sending time as the timestamp, otherwise it may exceed t
 |Name| 	Type|Description|
 |---|---|---|
 |success 	| boolean 	|query status|
-|message 	|String return description|
+|message 	|String| return description|
 |result 	|String|Return object|
 
 Result
@@ -365,7 +365,7 @@ records
 |phone 	|String|number|
 | msgid 	|String|serial number|
 |status 	|String|Detection status|
-| statusdes 	|String status description|
+| statusdes 	|String| status description|
 | checktime 	|String|Check time|
 
 > #### 1.7.5 Return example:
@@ -400,7 +400,7 @@ status detection status
 |Status| 	Description|
 |---|---|
 |0| 	Checking|
-|-1| 	|Check fail|
+|-1	|Check fail|
 |1 	|sucess|
 |404| 	No number|
 |-7 	|User busy|
