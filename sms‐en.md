@@ -76,10 +76,10 @@ results
 }
    
 ```
-### 2.1 SMS backfill
-> #### 2.1.1 Interface address:
+### 1.2 SMS backfill
+> #### 1.2.1 Interface address:
 http://ip:port/sms/fallback/v3
-> #### 2.1.2 Request example:
+> #### 1.2.2 Request example:
 
 POST request JSON format
 
@@ -94,7 +94,7 @@ POST request JSON format
 ```
 
 
-> #### 2.1.3 Request parameters:
+> #### 1.2.3 Request parameters:
 
 | Name| Type| Required| Description|
 |---|---|---|---|
@@ -108,14 +108,14 @@ POST request JSON format
 Special Note 1:
 Ciphertext transmission encryption rules:
 pwd = MD5( spid + fixed string (00000000) + pwd (plain text) + timestamp), please enter the current sending time for timestamp, otherwise it may exceed the validity period and fail the verification.
-> #### 2.1.4 Return fields:
+> #### 1.2.4 Return fields:
 
 |Name| 	Type|Description|
 |---|---|---|
 | spid 	|String|Sending account|
 |status 	|String|Submission status (refer to the submission status error code comparison table)|
 
-> #### 2.1.5 Return example:
+> #### 1.2.5 Return example:
 
 ```
 {
@@ -124,11 +124,11 @@ pwd = MD5( spid + fixed string (00000000) + pwd (plain text) + timestamp), pleas
 }
    
 ```
-### 3.1 Balance Query
+### 1.3 Balance Query
 
-> #### 3.1.1 Interface address:
+> #### 1.3.1 Interface address:
 http://ip:port/sms/balance/v3
-> #### 3.1.2 Request example:
+> #### 1.3.2 Request example:
 POST request JSON format
 
 ```
@@ -140,7 +140,7 @@ POST request JSON format
 ```
 
 
-> #### 3.1.3 Request parameters:
+> #### 1.3.3 Request parameters:
 
 | Name| Type| Required| Description|
 |---|---|---|---|
@@ -148,7 +148,7 @@ POST request JSON format
 | pwd 	|String|Yes|Password|
 |timestamp| 	String|Yes|Timestamp|
 
-> #### 3.1.4 Return fields:
+> #### 1.3.4 Return fields:
 
 |Name 	|Type|Description|
 |---|---|---|
@@ -156,7 +156,7 @@ POST request JSON format
 |status 	|String|Submission status|
 |balance| 	String|Balance (number of items)|
 
-> #### 3.1.5 Return example:
+> #### 1.3.5 Return example:
 
 ```
 {
@@ -167,11 +167,11 @@ POST request JSON format
 ```
 
 
-### 4.1 Receipt Push
+### 1.4 Receipt Push
 
-> #### 4.1.1 Interface address:
+> #### 1.4.1 Interface address:
 http://ip:port/sms/rptrecevie (receiver please provide)
-> #### 4.1.2 Request example:
+> #### 1.4.2 Request example:
 POST request JSON format
 
 ```
@@ -191,7 +191,7 @@ POST request JSON format
 
 
 
-> #### 4.1.3 Request parameters:
+> #### 1.4.3 Request parameters:
 
 | Name| Type| Required| Description|
 |---|---|---|---|
@@ -209,11 +209,11 @@ price
 | unitprice 	|String|unitprice|
 | urrency 	|String|Currency|
 
-### 4.2 Uplink push
+### 1.5 Uplink push
 
-> #### 4.2.1 Interface address:
+> #### 1.5.1 Interface address:
 http://ip:port/sms/morecevie (Please provide by the recipient)
-> #### 4.2.2 Request example:
+> #### 1.5.2 Request example:
 POST request JSON format
 
 ```
@@ -237,7 +237,7 @@ POST request JSON format
 
 
 
-> #### 4.2.3 Request parameters:
+> #### 1.5.3 Request parameters:
 
 | Name| Type| Required| Description|
 |---|---|---|---|
@@ -256,11 +256,11 @@ mos
 
 
 
-### 5.1 Number Detection Interface
+### 1.6 Number Detection Interface
 
-> #### 5.1.1 Interface address:
+> #### 1.6.1 Interface address:
 http://ip:port/sms/phonenumber/check/v3
-> #### 5.1.2 Request example:
+> #### 1.6.2 Request example:
 
 POST request JSON format
 
@@ -271,7 +271,7 @@ POST request JSON format
 `"timestamp":"0901203005"`
 `}`
 
-> #### 5.1.3 Request parameters:
+> #### 1.6.3 Request parameters:
 
 | Name| Type| Required| Description|
 |---|---|---|---|
@@ -283,7 +283,7 @@ POST request JSON format
 Special Note 1:
 Ciphertext transmission encryption rules:
 pwd = MD5( spid + fixed string (00000000) + pwd (plain text) + timestamp), please enter the current sending time for timestamp, otherwise it may exceed the validity period and fail the verification.
-> #### 5.1.4 Return fields:
+> #### 1.6.4 Return fields:
 
 |Name 	|Type|Description|
 |---|---|---|
@@ -292,7 +292,7 @@ pwd = MD5( spid + fixed string (00000000) + pwd (plain text) + timestamp), pleas
 |status| 	String|Submission status (refer to the submission status error code comparison table)|
 |des| 	String|Status description|
 
-> #### 5.1.5 Return example:
+> #### 1.6.5 Return example:
 
 ```
 {
@@ -305,11 +305,11 @@ pwd = MD5( spid + fixed string (00000000) + pwd (plain text) + timestamp), pleas
 
 
 
-### 6.1 Number detection status query interface
+### 1.7 Number detection status query interface
 
-> #### 6.1.1 Interface address:
+> #### 1.7.1 Interface address:
 http://ip:port/sms/phonenumber/query/v3
-> #### 6.1.2 Request example:
+> #### 1.7.2 Request example:
 POST request JSON format
 
 ```
@@ -318,13 +318,13 @@ POST request JSON format
 "pwd":"XXX",
 "phone":"0062862565898",
 "msgid":"123",
-"beginTime":"2022-02-13 00:00:00",
-"endTime":"2022-02-25 23:59:59"
+"begintime":"2022-02-13 00:00:00",
+"endtime":"2022-02-25 23:59:59"
 }
 ```
 
 
-> #### 6.1.3 Request parameters:
+> #### 1.7.3 Request parameters:
 
 | Name| Type| Required| Description|
 |---|---|---|---|
@@ -343,7 +343,7 @@ Ciphertext transmission encryption rules:
 pwd = spid + fixed string (00000000) + pwd (plain text) + timestamp, then MD5 encrypted.
 Please pass the current sending time as the timestamp, otherwise it may exceed the validity period and fail the verification.
 
-> #### 6.1.4 Return fields:
+> #### 1.7.4 Return fields:
 
 |Name| 	Type|Description|
 |---|---|---|
@@ -368,7 +368,7 @@ records
 | statusdes 	|String status description|
 | checktime 	|String|Check time|
 
-> #### 6.1.5 Return example:
+> #### 1.7.5 Return example:
 
 ```
 {
@@ -379,14 +379,14 @@ records
 			"checktime": "2022-02-18 15:03:49",
 			"phone": "006281238967146",
 			"msgid": "8150316007295224508",
-			"status": 0,
-			"statusdes": "222"
+			"status": 1,
+			"statusdes": "check sucess"
 		}, {
 			"checktime": "2022-02-18 14:33:48",
 			"phone": "006281238967146",
 			"msgid": "8143347007809635195",
 			"status": -1,
-			"statusdes": "检测中"
+			"statusdes": "check fail"
 		}],
 		"size": 20,
 		"total": 2
@@ -399,17 +399,17 @@ records
 status detection status
 |Status| 	Description|
 |---|---|
-|0| 	The called party is ringing|
-|-1| 	|Checking|
-|1 	|The called party answered the call|
+|0| 	Checking|
+|-1| 	|Check fail|
+|1 	|sucess|
 |404| 	No number|
 |-7 	|User busy|
 |-8| 	Shutdown|
 |-9| 	Not in service area|
 |-80| 	Temporarily unavailable|
-### 7.1 Error code table
+### 1.8 Error code table
 
-> #### 7.1.1 Submission Status Error Code Comparison Table
+> #### 1.8.1 Submission Status Error Code Comparison Table
 
 |Error status 	|Error description|
 |---|---|
@@ -432,7 +432,7 @@ status detection status
 |-16| 	Wrong encryption password|
 |-100| 	Unknown error|
 
-> #### 7.1.2 Receipt Report Error Code Comparison Table
+> #### 1.8.2 Receipt Report Error Code Comparison Table
 
 |Error status|Error description|
 |---|---|
@@ -445,7 +445,7 @@ status detection status
 |ACCEPTD 	|API interface message received|
 |REJECTD 	|API interface message rejected|
 
-### 8.1, JAVA call sending example
+### 1.9, JAVA call sending example
 
 
 ```
