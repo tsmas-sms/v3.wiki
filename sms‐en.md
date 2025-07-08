@@ -200,7 +200,7 @@ POST request JSON format
 |phone 	|String|Yes|Mobile phone number|
 | errcode | 	String|Yes|Receipt error code (refer to the Receipt Report Error Code Comparison Table)|
 | sid 	|String|No|Custom serial number|
-|total| 	String| is|total number|
+|total| 	String| Yes|total number|
 |price 	|String|Yes|price|
 
 price
@@ -380,7 +380,7 @@ records
 			"phone": "006281238967146",
 			"msgid": "8150316007295224508",
 			"status": 1,
-			"statusdes": "check sucess"
+			"statusdes": "success"
 		}, {
 			"checktime": "2022-02-18 14:33:48",
 			"phone": "006281238967146",
@@ -401,7 +401,7 @@ status detection status
 |---|---|
 |0| 	Checking|
 |-1	|Check fail|
-|1 	|sucess|
+|1 	|success|
 |404| 	No number|
 |-7 	|User busy|
 |-8| 	Shutdown|
