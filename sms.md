@@ -259,7 +259,7 @@ mos
 ### 1.6 号码检测
 
 > #### 1.6.1 接口地址：
-http://ip:port/sms/phonenumber/check/v3
+http://ip:port/phonenumber/check/v3
 > #### 1.6.2 请求示例：
 
 POST 请求   JSON格式
@@ -308,7 +308,7 @@ pwd = MD5(spid + 固定字符串(00000000) + pwd(明文) + timestamp), timestamp
 ### 1.7 号码检测状态查询
 
 > #### 1.7.1 接口地址：
-http://ip:port/sms/phonenumber/query/v3
+http://ip:port/phonenumber/query/v3
 > #### 1.7.2 请求示例：
 POST 请求   JSON格式
 
