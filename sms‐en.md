@@ -407,9 +407,53 @@ status detection status
 |-8| 	Shutdown|
 |-9| 	Not in service area|
 |-80| 	Temporarily unavailable|
-### 1.8 Error code table
 
-> #### 1.8.1 Submission Status Error Code Comparison Table
+
+### 1.8 Corp Balance Query
+
+> #### 1.8.1 Interface address:
+http://ip:port/corp/balance/v3
+> #### 1.8.2 Request example:
+POST request JSON format
+
+```
+{
+"spid":"XXX",
+"pwd":"XXX",
+"timestamp":"0901203005"
+}
+```
+
+
+> #### 1.8.3 Request parameters:
+
+| Name| Type| Required| Description|
+|---|---|---|---|
+| spid 	|String|Yes|Sending account|
+| pwd 	|String|Yes|Password|
+|timestamp| 	String|Yes|Timestamp|
+
+> #### 1.8.4 Return fields:
+
+|Name 	|Type|Description|
+|---|---|---|
+| spid 	|String|Sending account|
+|status 	|String|Submission status|
+|balance| 	String|Balance (amount of money)|
+
+> #### 1.8.5 Return example:
+
+```
+{
+"spid":"XXX",
+"status":"0",
+"balance":"9999"
+}
+```
+
+### 1.9 Error code table
+
+> #### 1.9.1 Submission Status Error Code Comparison Table
 
 |Error status 	|Error description|
 |---|---|
@@ -432,7 +476,7 @@ status detection status
 |-16| 	Wrong encryption password|
 |-100| 	Unknown error|
 
-> #### 1.8.2 Receipt Report Error Code Comparison Table
+> #### 1.9.2 Receipt Report Error Code Comparison Table
 
 |Error status|Error description|
 |---|---|
@@ -445,7 +489,7 @@ status detection status
 |ACCEPTD 	|API interface message received|
 |REJECTD 	|API interface message rejected|
 
-### 1.9, JAVA call sending example
+### 1.10, JAVA call sending example
 
 
 ```
