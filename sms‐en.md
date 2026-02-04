@@ -256,164 +256,12 @@ mos
 
 
 
-### 1.6 Number Detection Interface
+
+### 1.6 Corp Balance Query
 
 > #### 1.6.1 Interface address:
-http://ip:port/sms/phonenumber/check/v3
-> #### 1.6.2 Request example:
-
-POST request JSON format
-
-`{`
-`"spid":"XXX ",`
-`"pwd":"XXX ",`
-`"phone":"006211111111",`
-`"timestamp":"0901203005"`
-`}`
-
-> #### 1.6.3 Request parameters:
-
-| Name| Type| Required| Description|
-|---|---|---|---|
-| spid 	String|Yes|Sending account|
-| pwd | 	String|Yes|Password, see Special Note 1:|
-|timestamp| 	String|Yes|Timestamp|
-|phone| 	String|Yes|Detection number|
-
-Special Note 1:
-Ciphertext transmission encryption rules:
-pwd = MD5( spid + fixed string (00000000) + pwd (plain text) + timestamp), please enter the current sending time for timestamp, otherwise it may exceed the validity period and fail the verification.
-> #### 1.6.4 Return fields:
-
-|Name 	|Type|Description|
-|---|---|---|
-| spid 	|String|Sending account|
-| msgid 	|String|Return serial number|
-|status| 	String|Submission status (refer to the submission status error code comparison table)|
-|des| 	String|Status description|
-
-> #### 1.6.5 Return example:
-
-```
-{
-	"msgid": "5180132024926408402",
-	"spid": "TESTHZ",
-	"status": "0",
-	"des": "ACCEPTD"
-}
-```
-
-
-
-### 1.7 Number detection status query interface
-
-> #### 1.7.1 Interface address:
-http://ip:port/sms/phonenumber/query/v3
-> #### 1.7.2 Request example:
-POST request JSON format
-
-```
-{
-"spid":"XXX",
-"pwd":"XXX",
-"phone":"0062862565898",
-"msgid":"123",
-"begintime":"2022-02-13 00:00:00",
-"endtime":"2022-02-25 23:59:59"
-}
-```
-
-
-> #### 1.7.3 Request parameters:
-
-| Name| Type| Required| Description|
-|---|---|---|---|
-| spid 	|String|Yes|Sending account|
-| pwd | 	String|Yes|Password|
-|timestamp| 	String|No|Timestamp (must be transmitted when the password is encrypted)|
-|phone| 	String|No|Detection number|
-| msgid 	|String|No|Serial number (response during detection)|
-| begintime 	|String|Yes|Start time|
-| endtime | 	String|Yes|End time|
-| currentpage | 	String|No|Current page (default is 1 if not passed)|
-|size| 	String|No|Number of entries per page (default is 20 if not specified)|
-
-Special Note 1:
-Ciphertext transmission encryption rules:
-pwd = spid + fixed string (00000000) + pwd (plain text) + timestamp, then MD5 encrypted.
-Please pass the current sending time as the timestamp, otherwise it may exceed the validity period and fail the verification.
-
-> #### 1.7.4 Return fields:
-
-|Name| 	Type|Description|
-|---|---|---|
-|success 	| boolean 	|query status|
-|message 	|String| return description|
-|result 	|String|Return object|
-
-Result
-| Name| Type| Description|
-|---|---|---|
-|current 	|int|Current page|
-|total| 	int|total|
-|size| 	int|Number of entries per page|
-|records| 	list|query result set|
-
-records
-| Name| Type| Description|
-|---|---|---|
-|phone 	|String|number|
-| msgid 	|String|serial number|
-|status 	|String|Detection status|
-| statusdes 	|String| status description|
-| checktime 	|String|Check time|
-
-> #### 1.7.5 Return example:
-
-```
-{
-	"message": "Success",
-	"result": {
-		"current": 1,
-		"records": [{
-			"checktime": "2022-02-18 15:03:49",
-			"phone": "006281238967146",
-			"msgid": "8150316007295224508",
-			"status": 1,
-			"statusdes": "success"
-		}, {
-			"checktime": "2022-02-18 14:33:48",
-			"phone": "006281238967146",
-			"msgid": "8143347007809635195",
-			"status": -1,
-			"statusdes": "check fail"
-		}],
-		"size": 20,
-		"total": 2
-	},
-	"success": true
-}
-```
-
-
-status detection status
-|Status| 	Description|
-|---|---|
-|0| 	Checking|
-|-1	|Check fail|
-|1 	|success|
-|404| 	No number|
-|-7 	|User busy|
-|-8| 	Shutdown|
-|-9| 	Not in service area|
-|-80| 	Temporarily unavailable|
-
-
-### 1.8 Corp Balance Query
-
-> #### 1.8.1 Interface address:
 http://ip:port/corp/balance/v3
-> #### 1.8.2 Request example:
+> #### 1.6.2 Request example:
 POST request JSON format
 
 ```
@@ -425,7 +273,7 @@ POST request JSON format
 ```
 
 
-> #### 1.8.3 Request parameters:
+> #### 1.6.3 Request parameters:
 
 | Name| Type| Required| Description|
 |---|---|---|---|
@@ -433,7 +281,7 @@ POST request JSON format
 | pwd 	|String|Yes|Password|
 |timestamp| 	String|Yes|Timestamp|
 
-> #### 1.8.4 Return fields:
+> #### 1.6.4 Return fields:
 
 |Name 	|Type|Description|
 |---|---|---|
@@ -441,7 +289,7 @@ POST request JSON format
 |status 	|String|Submission status|
 |balance| 	String|Balance (amount of money)|
 
-> #### 1.8.5 Return example:
+> #### 1.6.5 Return example:
 
 ```
 {
@@ -451,9 +299,9 @@ POST request JSON format
 }
 ```
 
-### 1.9 Error code table
+### 1.7 Error code table
 
-> #### 1.9.1 Submission Status Error Code Comparison Table
+> #### 1.7.1 Submission Status Error Code Comparison Table
 
 |Error status 	|Error description|
 |---|---|
@@ -476,7 +324,7 @@ POST request JSON format
 |-16| 	Wrong encryption password|
 |-100| 	Unknown error|
 
-> #### 1.9.2 Receipt Report Error Code Comparison Table
+> #### 1.7.2 Receipt Report Error Code Comparison Table
 
 |Error status|Error description|
 |---|---|
@@ -489,7 +337,7 @@ POST request JSON format
 |ACCEPTD 	|API interface message received|
 |REJECTD 	|API interface message rejected|
 
-### 1.10, JAVA call sending example
+### 1.8, JAVA call sending example
 
 
 ```
