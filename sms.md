@@ -254,7 +254,7 @@ mos
 |spno|String|	是	|通道号|
 |msgid|String|	是	|流水号|
 
-```
+
 
 ### 1.6 企业余额查询
 
