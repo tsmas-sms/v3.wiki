@@ -66,7 +66,7 @@ POST 请求   JSON格式
 |phones|String|	是|	接收号码,最大1000条,英文逗号分割|
 |senderid|String	|是	|senderid|
 |cardheader|JSON	|是	|cardheader消息内容，示例： 
-{ 
+
      "title": "hello",
 	 "description": "",
      "urlImage":"https://sss.com/1.jpg",
@@ -77,7 +77,6 @@ POST 请求   JSON格式
            }          
      "horizontal": false,
      "bigImages": false
-}
 |
 |timestamp	|String	|是|	时间戳|
 |cardbody|JOSN|	是	|"cardbody": {
