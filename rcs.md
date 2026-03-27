@@ -10,26 +10,27 @@ POST 请求   JSON格式
 {
 	"spid": "XXX",
 	"pwd": "XXX",
-       "timestamp": "1658199144",
+    "timestamp": "1658199144",
+    "senderid": "1069111",
 	"phones": "0062862565898,0062862565866",
 	"sid": "123",
-	"senderid": "1069111",
-      "fback":"rcs回落短信成功。",
+    "fback":"rcs回落短信成功。",
 	"cardheader": {
-	   "title": "hello",
-	    "description": "",
-            "imageurl":"https://sss.com/1.jpg",
-            "urlThumbnail": "",
-            "link"：{
-                "text": "Pidela aqui",
-                "texturl": "https://wellxb.com/ig022"
+		"title": "hello",
+		"description": "",
+        "imageurl":"https://sss.com/1.jpg",
+        "urlThumbnail": "",
+        "link"：{
+              "text": "Pidela aqui",
+              "texturl": "https://wellxb.com/ig022"
              }
-        "horizontal": false
+        "horizontal": false，
+        "bigImages": false
         }
     "cardbody": {
         "cards": [
             {
-                "title": "title1",
+                "title": "Carousel Test 1",
                 "description": "This a carousel",
                 "urlImage": "https://rcs.com.mx/upload/260319101-banner1.png",
                 "urlThumbnail": "",
@@ -39,7 +40,7 @@ POST 请求   JSON格式
                 }
             },
             {
-                "title": "title2",
+                "title": "Carousel  Test 2",
                 "description": "This is a carousel2",
                 "urlImage": "https://rcs.com.mx/upload/2603191-banner2.png",
                 "urlThumbnail": "",
