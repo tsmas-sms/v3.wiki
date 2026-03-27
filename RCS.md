@@ -61,7 +61,7 @@ POST 请求   JSON格式
 
 | 名称|类 型| 必填|说明 |
 | -| ---- |--- |----- |
-| spid|String	|是	|发送账号|
+|spid|String	|是	|发送账号|
 |pwd	|String	|是	|密码，见特别说明1|
 |phones|String|	是|	接收号码,最大1000条,英文逗号分割|
 |senderid|String	|是	|senderid|
@@ -74,15 +74,43 @@ POST 请求   JSON格式
 cardheader
 | 名称|类 型| 必填|说明 |
 | -| ---- |--- |----- |
-| spid|String	|是	|发送账号|
-|pwd	|String	|是	|密码，见特别说明1|
-|phones|String|	是|	接收号码,最大1000条,英文逗号分割|
-|senderid|String	|是	|senderid
+|title|String	|是	|标题|
+|description|String	|是	|描述|
+|urlImage|String|	是|	图片路径|
+|urlThumbnail|String	|是	|缩略图路径|
+|link|String	|是	|按钮组件|
+|horizontal|String	|是	|是否水平|
+
+
+
+cardbody
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+|title|String	|是	|标题|
+|description|String	|是	|描述|
+|urlImage|String|	是|	图片路径|
+|urlThumbnail|String	|是	|缩略图路径|
+|call|String	|是	|电话组件|
+
+
+link
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+|text|String	|是	|标题|
+|url|String	|是	|跳转链接|
+
+
+call
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+|text|String	|是	|标题|
+|number|String	|是	|号码|
 
 
 特别说明1：
 密文传输加密规则：
 pwd = MD5(spid + 固定字符串(00000000) + pwd(明文) + timestamp), timestamp请传当前发送时间，否则可能超过有效期，校验不通过。
+
 #### 1.1.4 返回字段：
 
 |名称	|类型	|说明|
