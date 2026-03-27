@@ -24,15 +24,14 @@ POST 请求   JSON格式
               "text": "Pidela aqui",
               "texturl": "https://wellxb.com/ig022"
              }
-        "horizontal": false，
-        "bigImages": false
+        "horizontal": false
         }
     "cardbody": {
         "cards": [
             {
                 "title": "Carousel Test 1",
                 "description": "This a carousel",
-                "urlImage": "https://rcs.com.mx/upload/260319101-banner1.png",
+                "urlImage": "https://rcs.com.mx/upload/2603101-banner1.png",
                 "urlThumbnail": "",
                 "call": {
                     "text": "Test",
@@ -42,7 +41,7 @@ POST 请求   JSON格式
             {
                 "title": "Carousel  Test 2",
                 "description": "This is a carousel2",
-                "urlImage": "https://rcs.com.mx/upload/2603191-banner2.png",
+                "urlImage": "https://rcs.com.mx/upload/26031-banner2.png",
                 "urlThumbnail": "",
                 "link": {
                     "text": "Test",
