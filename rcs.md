@@ -10,13 +10,13 @@ POST 请求   JSON格式
 {
 	"spid": "XXX",
 	"pwd": "XXX",
-        "timestamp": "1658199144",
+       "timestamp": "1658199144",
 	"phones": "0062862565898,0062862565866",
 	"sid": "123",
 	"senderid": "1069111",
-        "fback":"rcs回落短信成功。",
+      "fback":"rcs回落短信成功。",
 	"cardheader": {
-	    "title": "hello",
+	   "title": "hello",
 	    "description": "",
             "imageurl":"https://sss.com/1.jpg",
             "urlThumbnail": "",
