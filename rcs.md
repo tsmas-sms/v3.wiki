@@ -11,6 +11,7 @@ POST 请求   JSON格式
 	"spid": "XXX",
 	"pwd": "XXX",
     "timestamp": "1658199144",
+    "tcode":"rcs001",
     "senderid": "1069111",
 	"phones": "0062862565898,0062862565866",
 	"sid": "123",
@@ -63,6 +64,7 @@ POST 请求   JSON格式
 |spid|String	|是	|发送账号|
 |pwd	|String	|是	|密码，见特别说明1|
 |timestamp	|String	|是|	时间戳|
+|tcode|String	|是	|模板编码|
 |phones|String|	是|	接收号码,最大1000条,英文逗号分割|
 |senderid|String	|是	|senderid|
 |cardheader|JSON	|是	|cardheader消息内容|
