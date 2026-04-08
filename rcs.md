@@ -178,7 +178,7 @@ POST 请求   JSON格式
 |rpts	|JSON|是|	状态明细|
 
 rpts
-|名称	|类型	|说明|
+|名称	|类型	|必填  |说明|
 |---|---|---|
 |msgid	|String|	是	|返回流水号|
 |phone	|String|	是	|手机号码|
