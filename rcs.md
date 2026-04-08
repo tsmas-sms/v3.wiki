@@ -150,6 +150,7 @@ http://ip:port/rcs/rptrecevie（请接收方提供）
 POST 请求   JSON格式
 
 ```
+{
 "spid": "XXX",
 	"total": "2",
 	"rpts": [{
@@ -163,7 +164,7 @@ POST 请求   JSON格式
 		"phone": "0062862565899",
         "sid": "123"
 		}]
-
+}
 ```
 
 
