@@ -151,7 +151,7 @@ POST 请求   JSON格式
 
 ```
 {
-"spid": "XXX",
+    "spid": "XXX",
 	"total": "2",
 	"rpts": [{
 		"errcode": "DELIVRD",
