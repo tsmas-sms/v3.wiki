@@ -179,7 +179,7 @@ POST 请求   JSON格式
 
 rpts
 |名称	|类型	|必填  |说明|
-|---|---|---|
+|---|---|---|---|
 |msgid	|String|	是	|返回流水号|
 |phone	|String|	是	|手机号码|
 |sid	|String|	否	|自定义流水号|
