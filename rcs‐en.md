@@ -1,404 +1,270 @@
-## RCS Interface Description
+## RCS接口说明
 
-### 1.1 RCS Sending
 
-#### 1.1.1 Interface Address:
-
+### 1.1 RCS发送
+#### 1.1.1 接口地址：
 http://ip:port/rcs/send/v3
-
-#### 1.1.2 Request Example:
-
-POST Request JSON Format
-
+#### 1.1.2 请求示例：
+POST 请求   JSON格式
 ```
-
 {
-"spid": "XXX",
+	"spid": "XXX",
+	"pwd": "XXX",
+    "timestamp": "1658199144",
+    "tcode":"rcs001",
+    "senderid": "1069111",
+	"phones": "0062862565898,0062862565866",
+	"sid": "123",
+    "fback":"rcs回落短信成功。",
+	"cardheader": {
+		"title": "hello",
+		"description": "",
+        "imageurl":"https://sss.com/1.jpg",
+        "urlThumbnail": "",
+        "link"：{
+              "text": "Pidela aqui",
+              "texturl": "https://wellxb.com/ig022"
+             }
+        "horizontal": false
+        }
+    "cardbody": {
+        "cards": [
+            {
+                "title": "Carousel Test 1",
+                "description": "This a carousel",
+                "urlImage": "https://rcs.com.mx/upload/2603101-banner1.png",
+                "urlThumbnail": "",
+                "call": {
+                    "text": "Test",
+                    "number": "+625549087116"
+                }
+            },
+            {
+                "title": "Carousel  Test 2",
+                "description": "This is a carousel2",
+                "urlImage": "https://rcs.com.mx/upload/26031-banner2.png",
+                "urlThumbnail": "",
+                "link": {
+                    "text": "Test",
+                    "url": ""
+                }
+            }
+        ]
+    }
+ }
 
-"pwd": "XXX",
-
-"timestamp": "1658199144",
-
-"tcode":"rcs001",
-
-"senderid": "1069111",
-
-"phones": "0062862565898,0062862565866",
-
-"sid": "123",
-
-"fback":"rcs back SMS successful."
-
-"cardheader": {
-
-"title": "hello",
-
-"description": "",
-
-"imageurl":"https://sss.com/1.jpg",
-
-"urlThumbnail": "", "link": { 
-"text": "Pidela aqui", 
-"texturl": "https://wellxb.com/ig022" 
-} 
-"horizontal": false 
-} 
-"cardbody": { 
-"cards": [ 
-{ 
-"title": "Carousel Test 1", 
-"description": "This a carousel", 
-"urlImage": "https://rcs.com.mx/upload/2603101-banner1.png", 
-"urlThumbnail": "", 
-"call": { 
-"text": "Test", 
-"number": "+625549087116" 
-} 
-}, 
-{ 
-"title": "Carousel Test 2", 
-"description": "This is a carousel2", 
-"urlImage": "https://rcs.com.mx/upload/26031-banner2.png", 
-"urlThumbnail": "", 
-"link": { "text": "Test",
-
-"url": ""
-
-}
-}
-]
-
-}
-}
 
 ```
 
-#### 1.1.3 Request Parameters:
 
-| Name| Type| Required| Description|
-|---|---|---|---|
+#### 1.1.3 请求参数：
 
-|spid|String |Yes |Sender Account|
-
-|pwd |String |Yes |Password, see Special Note 1|
-
-|timestamp |String |Yes |Timestamp|
-
-|tcode|String |Yes |Template Encoding|
-
-|phones|String|Yes |Receiving Numbers, maximum 1000, separated by commas|
-
-|senderid|String |Yes |senderid|
-
-|cardheader|JSON |Yes |cardheader message content|
-
-|cardbody|JOSN|No |cardbody message content|
-
-|fback|String |Yes | RCS messages are not supported, will be converted to SMS content (UTF-8 encoded and then converted to hexadecimal). For example: Hello world, after encoding becomes 48656C6C6F20776F726C64|
-
-|sid|String |No| Custom serial number (1-24 digits + letters)|
+| 名称|类 型| 必填|说明 |
+| -| ---- |--- |----- |
+|spid|String	|是	|发送账号|
+|pwd	|String	|是	|密码，见特别说明1|
+|timestamp	|String	|是|	时间戳|
+|tcode|String	|是	|模板编码|
+|phones|String|	是|	接收号码,最大1000条,英文逗号分割|
+|senderid|String	|是	|senderid|
+|cardheader|JSON	|是	|cardheader消息内容|
+|cardbody|JOSN|	否	|cardbody消息内容|
+|fback|String	|是|	RCS消息不支持，回落成短信的内容（UTF-8编码后转16进制）例如：Hello world，经过编码后变成48656C6C6F20776F726C64|
+|sid|String	|否|	自定义流水号（1-24位数字+字母）|
 
 cardheader
-
-| Name| Type| Required| Description |
-
+| 名称|类 型| 必填|说明 |
 | -| ---- |--- |----- |
+|title|String	|是	|标题|
+|description|String	|是	|描述|
+|urlImage|String|	是|	图片路径，最大尺寸. 1440px x 720px|
+|urlThumbnail|String	|是	|缩略图路径|
+|link|String	|是	|按钮组件|
+|horizontal|String	|是	|是否水平|
 
-|title|String |Yes | Title|
 
-|description|String |Yes | Description|
-
-|urlImage|String|Yes | Image path, maximum size. 1440px x 720px|
-
-|urlThumbnail|String |Yes | Thumbnail path|
-
-|link|String |Yes | Button component|
-
-|horizontal|String |Yes | Horizontal|
 
 cardbody
-
-| Name| Type| Required| Description |
-
+| 名称|类 型| 必填|说明 |
 | -| ---- |--- |----- |
+|title|String	|是	|标题|
+|description|String	|是	|描述|
+|urlImage|String|	是|	图片路径,最大尺寸.960px x 720px|
+|urlThumbnail|String	|是	|缩略图路径|
+|call|String	|是	|电话组件|
 
-|title|String |Yes | Title|
-
-|description|String |Yes | Description|
-
-|urlImage|String|Yes | Image path, maximum size 960px x 720px |
-
-|urlThumbnail|String |Yes | Thumbnail path |
-
-|call|String |Yes | Telephone component |
 
 link
-
-| Name| Type| Required| Description |
-
+| 名称|类 型| 必填|说明 |
 | -| ---- |--- |----- |
+|text|String	|是	|标题|
+|url|String	|是	|跳转链接|
 
-|text|String |Yes | Title |
-
-|url|String |Yes | Jump link |
 
 call
-
-| Name| Type| Required| Description |
-
+| 名称|类 型| 必填|说明 |
 | -| ---- |--- |----- |
+|text|String	|是	|标题|
+|number|String	|是	|号码|
 
-|text|String |Yes | Title |
 
-|number|String |Yes | Number |
+特别说明1：
+密文传输加密规则：
+pwd = MD5(spid + 固定字符串(00000000) + pwd(明文) + timestamp), timestamp请传当前发送时间，否则可能超过有效期，校验不通过。
 
-Special Note 1: Encryption rules for encrypted transmission:
+#### 1.1.4 返回字段：
 
-pwd = MD5(spid + fixed string (00000000) + pwd(plaintext) + timestamp), please pass the current sending time as the timestamp, otherwise it may expire and fail verification.
-
-#### 1.1.4 Returned Fields:
-
-| Name | Type | Description |
-
+|名称	|类型	|说明|
 | ------- | ------- |------- |
+|spid|	String	|发送账号|
+|status	|String	|提交状态（参考提交状态错误码对照表）|
+|sid|String	|自定义流水号|
+|desc|String	|描述|
+|results|String	|返回流水号和号码对照集合|
 
-| spid | String | Sending Account |
-
-| status | String | Submission Status (Refer to Submission Status Error Code Table) |
-
-| sid | String | Custom Serial Number |
-
-| desc | String | Description |
-
-| results | String | Returns a set of serial numbers and phone numbers |
-
-#### 1.1.5 Return Example:
-
+#### 1.1.5 返回示例：
 ```
 {
-"results": [
-{
-"msgid": "5180132024926408402",
-
-"phone": "0062862565898"
-
-},
-
-{
-"msgid": "5180132024926408403",
-
-"phone": "0062862565866"
-
+    "results": [
+        {
+            "msgid": "5180132024926408402",
+            "phone": "0062862565898"
+        },
+        {
+            "msgid": "5180132024926408403",
+            "phone": "0062862565866"
+        }
+    ],
+    "sid": "123",
+    "spid": "XXX",
+    "desc": "发送成功",
+    "status": "0"
 }
 
-],
-
-"sid": "123",
-
-"spid": "XXX",
-
-"desc": "Sent successfully",
-
-"status": "0"
-
-}
 ```
-### 1.2 Receipt Push
+### 1.2 回执推送
 
-> #### 1.2.1 Interface Address:
-
-http://ip:port/rcs/rptrecevie (Please provide this to the recipient)
-
-> #### 1.2.2 Request Example:
-
-POST Request JSON Format
+> #### 1.2.1 接口地址：
+http://ip:port/rcs/rptrecevie（请接收方提供）
+> #### 1.2.2 请求示例：
+POST 请求   JSON格式
 
 ```
 {
-"spid": "XXX",
-
-"total": "2",
-
-"rpts": [{
-
-"errcode": "DELIVRD",
-
-"msgid": "XXX",
-
-"phone": "0062862565898",
-
-"sid": "123"
-
-}, {
-
-"errcode": "DELIVRD",
-
-"msgid": "XXX",
-
-"phone": "0062862565899",
-
-"sid": "123" }]
+    "spid": "XXX",
+	"total": "2",
+	"rpts": [{
+		"errcode": "DELIVRD",
+		"msgid": "XXX",
+		"phone": "0062862565898",
+        "sid": "123"
+		}, {
+		"errcode": "DELIVRD",
+		"msgid": "XXX",
+		"phone": "0062862565899",
+        "sid": "123"
+		}]
 }
 ```
 
-> #### 1.2.3 Request Parameters:
 
-| Name | Type | Required | Description |
 
+> #### 1.2.3 请求参数：
+
+| 名称  | 类型  | 必填  | 说明  |
 |---|---|---|---|
-
-|spid| String |Yes| Sending Account|
-
-|total| String |Yes | Total Number of Items|
-
-|rpts |JSON|Yes| Status Details|
+|spid|	String	|是|	发送账号|
+|total|	String|	是	|总条数|
+|rpts	|JSON|是|	状态明细|
 
 rpts
-
-|Name | Type | Required | Description|
-
-|---|---|---|---|---|
-
-|msgid |String |Yes | Return Serial Number|
-
-|phone |String |Yes | Mobile Number|
-
-|sid |String |No | Custom Serial Number|
-
-|errcode| String |Yes | Receipt Error Code (Refer to the Receipt Report Error Code Reference Table)|
-
-### 1.3 Uplink Push
-
-> #### 1.3.1 Interface Address:
-
-http://ip:port/rcs/morecevie (Please provide this to the recipient)
-
-> #### 1.3.2 Request Example:
-
-POST Request JSON Format
-
-```
-
-{
-"spid": "XXX",
-
-"total": "2",
-
-"mos": [{
-
-"senderid": "85033",
-
-"message": "OK",
-
-"phone": "0062862565898",
-
-"msgid":"432123432523412"
-
-}, {
-
-"senderid": "850331",
-
-"message": "THANK YOU",
-
-"phone": "0062862565899",
-
-"msgid":"432123432523412"
-
-}]
-
-}
-```
-
-> #### 1.2.3 Request Parameters:
-
-| Name | Type | Required | Description |
-
+|名称	|类型	|必填  |说明|
 |---|---|---|---|
+|msgid	|String|	是	|返回流水号|
+|phone	|String|	是	|手机号码|
+|sid	|String|	否	|自定义流水号|
+|errcode|	String|	是	|回执错误码（参考回执报告错误码对照表）|
 
-|spid| String |Yes| Sending Account|
 
-|total| String| Yes | Total Number of Items|
+### 1.3 上行推送
 
-|mos |JSON|Yes| Status Details|
+> #### 1.3.1 接口地址：
+http://ip:port/rcs/morecevie（请接收方提供）
+> #### 1.3.2 请求示例：
+POST 请求   JSON格式
+
+```
+{
+	"spid": "XXX",
+	"total": "2",
+	"mos": [{
+		"senderid": "85033",
+		"message": "OK",
+		"phone": "0062862565898",
+        "msgid":"432123432523412"
+		}, {
+		"senderid": "850331",
+		"message": "THANK YOU",
+		"phone": "0062862565899",
+        "msgid":"432123432523412"
+		}]
+}
+
+```
+
+
+
+> #### 1.2.3 请求参数：
+
+| 名称  | 类型  | 必填  | 说明  |
+|---|---|---|---|
+|spid|	String	|是|	发送账号|
+|total|	String|	是	|总条数|
+|mos	|JSON|是|	状态明细|
 
 mos
+|名称	|类型	|必填  |说明|
+|---|---|---|---|
+|msgid	|String|	否	|返回流水号|
+|phone	|String|	是	|手机号码|
+|senderid	|String|	是	|senderid|
+|message|	String|	是	|上行内容|
 
-|Name |Type |Required | Description|
+### 1.4 错误码表
 
-|---|---|---|---|---|
+> #### 1.4.1 提交状态错误码对照表
 
-|msgid |String| No | Returns Serial Number|
-
-|phone |String| Yes | Mobile Number|
-
-|senderid |String| Yes | Senderid|
-
-|message| String| Yes | Previous Message Content|
-
-### 1.4 Error Code Table
-
-> #### 1.4.1 Submission Status Error Code Reference Table
-
-|Error Status | Error Description|
-
+|错误状态	|错误描述|
 |---|---|
+|0/ACCEPTD	|提交成功|
+|-1	|账号或者密码错误|
+|-2	|存在非法号码|
+|-3	|扣费失败|
+|-4	|号码为空|
+|-5	|内容为空|
+|-6	|未报备签名|
+|-7	|通道分配错误|
+|-8	|余额不足|
+|-9	|号码重复|
+|-10	|号码为空|
+|-11	|发送次数受限|
+|-12	|非法请求IP|
+|-13	|命令错误|
+|-14	|自定义流水错误（1-24位数字+字母）|
+|-15	|时间范围错误|
+|-16|	加密密码错误|
+|-100|	未知错误|
 
-|0/ACCEPTD | Submission Successful|
+> #### 1.4.2 回执报告错误码对照表
 
-|-1 | Incorrect Account or Password|
-
-|-2 | Illegal Number Found |
-
--3 | Billing Failed |
-
--4 | Number Not Found |
-
--5 | Content Not Found |
-
--6 | Signature Not Reported |
-
--7 | Channel Allocation Error |
-
--8 | Insufficient Balance |
-
--9 | Duplicate Number |
-
--10 | Number Not Found |
-
--11 | Limited Sending Times |
-
--12 | Illegal Request IP |
-
--13 | Command Error |
-
--14 | Custom Serial Number Error (1-24 digits + letters) |
-
--15 | Time Range Error |
-
--16 | Encryption Password Error |
-
--100 | Unknown Error |
-
-> #### 1.4.2 Receipt Report Error Code Reference Table
-
-| Error Status | Error Description |
-
+|错误状态|错误描述|
 |---|---|
-
-| 0/DELIVRD | Sent to Mobile Phone |
-
-| EXPIRED | Message Expired |
-
-| DELETED | Message Deleted |
-
-| UNDELIV |Unable to deliver|
-
-|UNKNOWN |Status unknown|
-
-|REJECTD |SMS rejected|
-
-|ACCEPTD |API message received|
-
-|REJECTD |API message rejected|
-
+|0/DELIVRD	|送到手机|
+|EXPIRED	|消息过期|
+|DELETED	|消息被删除|
+|UNDELIV	|无法投递|
+|UNKNOWN	|状态不知|
+|REJECTD	|短信被拒绝|
+|ACCEPTD	|API接口消息被接收|
+|REJECTD	|API接口消息被拒绝|
 ```
