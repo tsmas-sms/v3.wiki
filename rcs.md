@@ -220,7 +220,7 @@ POST 请求   JSON格式
 |---|---|---|---|
 |spid|	String	|是|	发送账号|
 |total|	String|	是	|总条数|
-|mos	|JSON|是|	状态明细|
+|mos	|JSON|是|	上行明细|
 
 mos
 |名称	|类型	|必填  |说明|
