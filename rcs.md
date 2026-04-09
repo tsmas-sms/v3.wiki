@@ -220,7 +220,7 @@ POST request   JSON format
 |---|---|---|---|
 |spid|	String	|Yes|	Send account|
 |total|	String|	Yes	|Total number of entries|
-|mos	|JSON|是|	状态明细|
+|mos	|JSON|Yes|	mo details|
 
 mos
 |Name	|Type	|Required  |Description|
