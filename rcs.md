@@ -227,7 +227,7 @@ mos
 |---|---|---|---|
 |msgid	|String|	否	|返回流水号|
 |phone	|String|	是	|手机号码|
-|senderid	|String|	否	|senderid|
+|senderid	|String|	是	|senderid|
 |message|	String|	是	|上行内容|
 
 ### 1.4 错误码表
