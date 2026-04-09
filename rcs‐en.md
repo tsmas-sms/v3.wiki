@@ -75,9 +75,8 @@ POST Request JSON Format
 
 #### 1.1.3 Request Parameters:
 
-| Name|Type| Required|Description |
-
-| -| ---- |--- |----- |
+| Name| Type| Required| Description|
+|---|---|---|---|
 
 |spid|String |Yes |Sender Account|
 
