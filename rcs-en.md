@@ -1,10 +1,85 @@
 ## RCS Interface Description
 
 
-### 1.1 RCS sending
-#### 1.1.1 Interface address:
+### 1.1 RCS TEXT sending
+> #### 1.1.1 Interface address:
+http://ip:port/rcs/basicsend/v3
+> #### 1.1.2 Request example:
+
+POST request JSON format
+
+```
+{
+"spid":"XXX",
+"pwd":"XXX",
+"phones":"0062862565898,0062862565866",
+"message":"48656C6C6F20776F726C64",
+"sid":"123",
+"timestamp":"1658199144",
+"senderid":"UNICO"
+}
+```
+
+
+> #### 1.1.3 Request parameters:
+
+| Name| Type| Required| Description|
+|---|---|---|---|
+| spid |String| yes| sending account|
+| pwd |String| Yes| Password, see Special Note 1|
+| phones|String | Yes| SMS receiving numbers, up to 1000, separated by commas|		
+|message| 	String|Yes|SMS content (UTF-8 encoded and converted to hexadecimal) For example: Hello world, after encoding, it becomes 48656C6C6F20776F726C64|
+|timestamp 	|String|Yes|Timestamp|
+| sid 	|String|No|Custom serial number (1-24 digits + letters)|
+| senderid | 	String|No|Specify senderid to send|
+
+
+Special Note 1:
+Ciphertext transmission encryption rules:
+pwd = MD5( spid + fixed string (00000000) + pwd (plain text) + timestamp), please enter the current sending time for timestamp, otherwise it may exceed the validity period and fail the verification.
+> #### 1.1.4 Return fields:
+
+|Name| 	Type|Description|
+|---|---|---|
+| spid 	|String|Sending account|
+|status 	|String|Submission status (refer to the submission status error code comparison table)|
+|desc 	|String|Status description|
+| sid 	|String|Custom serial number|
+|results| 	String|Returns the serial number and number comparison set|
+
+results
+
+|Name| 	Type|Description|
+|---|---|---|
+|phone| 	String|Mobile phone number|
+| msgid | 	String|Serial number|
+
+> #### 1.1.5 Return example:
+
+```
+{
+"results": [
+{
+"msgid": "5180132024926408402",
+"phone": "0062862565898"
+},
+{
+"msgid ": "5180132024926408403",
+"phone": "0062862565866"
+}
+],
+"sid": "123",
+"spid": "XXX",
+"desc": "Sent successfully",
+"status": "0"
+}
+   
+```
+
+### 1.2 RCS MEDIA sending
+#### 1.2.1 Interface address:
 http://ip:port/rcs/send/v3
-#### 1.1.2 Request Example:
+#### 1.2.2 Request Example:
 POST request   JSON format
 ```
 {
@@ -57,7 +132,7 @@ POST request   JSON format
 ```
 
 
-#### 1.1.3 Request parameters:
+#### 1.2.3 Request parameters:
 
 | Name | Type | Required | Description |
 | -| ---- |--- |----- |
@@ -112,7 +187,7 @@ Special note 1:
 Ciphertext transmission encryption rule:
 pwd = MD5(spid + fixed string (00000000) + pwd(plaintext) + timestamp), please pass the current sending time for timestamp, otherwise it may exceed the validity period and fail the verification.
 
-#### 1.1.4 Returned fields:
+#### 1.2.4 Returned fields:
 
 |Name	|Type	|Description|
 | ------- | ------- |------- |
@@ -122,7 +197,7 @@ pwd = MD5(spid + fixed string (00000000) + pwd(plaintext) + timestamp), please p
 |desc|String	|Description|
 |results|String	|Returns a set of serial numbers and corresponding codes|
 
-#### 1.1.5 Return example:
+#### 1.2.5 Return example:
 ```
 {
     "results": [
@@ -142,11 +217,11 @@ pwd = MD5(spid + fixed string (00000000) + pwd(plaintext) + timestamp), please p
 }
 
 ```
-### 1.2 Acknowledgment Push
+### 1.3 Acknowledgment Push
 
-> #### 1.2.1 Interface address:
+> #### 1.3.1 Interface address:
 http://ip:port/rcs/rptrecevie (please provide by the receiver)
-> #### 1.2.2 Request Example:
+> #### 1.3.2 Request Example:
 POST request   JSON format
 
 ```
@@ -169,7 +244,7 @@ POST request   JSON format
 
 
 
-> #### 1.2.3 Request parameters:
+> #### 1.3.3 Request parameters:
 
 | Name  | Type  | Required  | Description  |
 |---|---|---|---|
@@ -186,11 +261,11 @@ rpts
 |errcode|	String|	Yes	|Acknowledgement error code (refer to the Acknowledgement Report Error Code Comparison Table)|
 
 
-### 1.3 Upstream Push
+### 1.4 Upstream Push
 
-> #### 1.3.1 Interface address:
+> #### 1.4.1 Interface address:
 http://ip:port/rcs/morecevie (please provide by the recipient)
-> #### 1.3.2 Request Example:
+> #### 1.4.2 Request Example:
 POST request   JSON format
 
 ```
@@ -214,7 +289,7 @@ POST request   JSON format
 
 
 
-> #### 1.2.3 Request parameters:
+> #### 1.4.3 Request parameters:
 
 | Name | Type | Required | Description |
 |---|---|---|---|
@@ -230,9 +305,9 @@ mos
 |senderid	|String|	Yes	|senderid|
 |message|	String|	Yes	|Upstream content|
 
-### 1.4 Error Code Table
+### 1.5 Error Code Table
 
-> #### 1.4.1 Comparison table of submission status error codes
+> #### 1.5.1 Comparison table of submission status error codes
 
 |Error Status	|Error Description|
 |---|---|
@@ -255,7 +330,7 @@ mos
 |-16| Encrypted password error|
 |-100|	Unknown error|
 
-> #### 1.4.2 Acknowledgement Report Error Code Comparison Table
+> #### 1.5.2 Acknowledgement Report Error Code Comparison Table
 
 |Error Status|Error Description|
 |---|---|
