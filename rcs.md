@@ -2,7 +2,7 @@
 
 ### 1.1 RCS文本发送
 > #### 1.1.1 接口地址：
-          http://ip:port/sms/send/v3
+          http://ip:port/rcs/basicsend/v3
 > #### 1.1.2 请求示例：
 
 POST 请求   JSON格式
@@ -39,20 +39,20 @@ POST 请求   JSON格式
 pwd = MD5(spid + 固定字符串(00000000) + pwd(明文) + timestamp), timestamp请传当前发送时间，否则可能超过有效期，校验不通过。
 > #### 1.1.4 返回字段：
 
-|名称|	类型|	说明|
-|---|---|---|
-|spid	|String|	发送账号|
-|status	|String	|提交状态（参考提交状态错误码对照表）|
-|desc	|String	|状态描述|
-|sid	|String	|自定义流水号|
-|results|	String|	返回流水号和号码对照集合|
+|名称|	类型|	必填|说明|
+|---|---|---|---|
+|spid	|String|是|	发送账号|
+|status	|String	|是|提交状态（参考提交状态错误码对照表）|
+|desc	|String	|是|状态描述|
+|sid	|String	|否|自定义流水号|
+|results|	String|是	|返回流水号和号码对照集合|
 
 results
 
-|名称|	类型|	说明|
-|---|---|---|
-|phone|	String|	手机号码|
-|msgid|	String|	流水号|
+|名称|	类型| 必填|	说明|
+|---|---|---|---|
+|phone|	String|	是|手机号码|
+|msgid|	String|是	|流水号|
 
 > #### 1.1.5 返回示例：
 
@@ -189,8 +189,8 @@ pwd = MD5(spid + 固定字符串(00000000) + pwd(明文) + timestamp), timest
 
 #### 1.2.4 返回字段：
 
-|名称	|类型	必填||说明|
-| ------- | ------- 必填|----|------- |
+|名称	|类型	|必填|说明|
+| ------- | -------|----|------- |
 |spid|	String	|是|发送账号|
 |status	|String	|是|提交状态（参考提交状态错误码对照表）|
 |sid|String	|否|自定义流水号|
