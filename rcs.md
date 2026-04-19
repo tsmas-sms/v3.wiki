@@ -28,7 +28,7 @@ POST 请求   JSON格式
 | spid |String| 是  | 发送账号  |
 | pwd  |String| 是  | 密码，见特别说明1|
 | phones|String| 是|  短信接收号码,最大1000条,英文逗号分割 |		
-|message|	String	|是|	短信内容（UTF-8编码后转16进制）例如：Hello world，经过编码后变成48656C6C6F20776F726C64|
+|message|	String	|是|	文本内容（UTF-8编码后转16进制）例如：Hello world，经过编码后变成48656C6C6F20776F726C64|
 |timestamp	|String	|是|	时间戳|
 |sid	|String	|否	|自定义流水号（1-24位数字+字母）|
 |senderid|	String	|否	|指定senderid发送|
@@ -166,17 +166,17 @@ cardbody
 |description|String	|是	|描述|
 |urlImage|String|	是|	图片路径,最大尺寸.960px x 720px|
 |urlThumbnail|String	|是	|缩略图路径|
-|call|String	|是	|电话组件|
+|call|String	|是	|电话组件或者按钮组件|
 
 
-link
+link按钮组件
 | 名称|类 型| 必填|说明 |
 | -| ---- |--- |----- |
 |text|String	|是	|标题|
 |url|String	|是	|跳转链接|
 
 
-call
+call电话组件
 | 名称|类 型| 必填|说明 |
 | -| ---- |--- |----- |
 |text|String	|是	|标题|
