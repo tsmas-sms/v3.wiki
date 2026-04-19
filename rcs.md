@@ -27,7 +27,7 @@ POST 请求   JSON格式
 |---|---|---|---|
 | spid |String| 是  | 发送账号  |
 | pwd  |String| 是  | 密码，见特别说明1|
-| phones|String| 是|  短信接收号码,最大1000条,英文逗号分割 |		
+| phones|String| 是|  接收号码,最大1000条,英文逗号分割 |		
 |message|	String	|是|	文本内容（UTF-8编码后转16进制）例如：Hello world，经过编码后变成48656C6C6F20776F726C64|
 |timestamp	|String	|是|	时间戳|
 |sid	|String	|否	|自定义流水号（1-24位数字+字母）|
