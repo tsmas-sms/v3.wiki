@@ -229,11 +229,13 @@ POST request   JSON format
     "spid": "XXX",
  "total": "2",
  "rpts": [{
+  "channelname": "SMS",
   "errcode": "DELIVRD",
   "msgid": "XXX",
   "phone": "0062862565898",
         "sid": "123"
   }, {
+  "channelname": "RCS",
   "errcode": "DELIVRD",
   "msgid": "XXX",
   "phone": "0062862565899",
