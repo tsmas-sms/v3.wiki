@@ -230,12 +230,14 @@ POST 请求   JSON格式
 	"total": "2",
 	"rpts": [{
         "channelname": "SMS",
+        "evtime": "2026-05-11 23:29:29",
 		"errcode": "DELIVRD",
 		"msgid": "XXX",
 		"phone": "0062862565898",
         "sid": "123"
 		}, {
         "channelname": "RCS",
+        "evtime": "2026-05-11 23:29:29",
 		"errcode": "DELIVRD",
 		"msgid": "XXX",
 		"phone": "0062862565899",
@@ -260,6 +262,7 @@ rpts
 |msgid	|String|	是	|返回流水号|
 |phone	|String|	是	|手机号码|
 |sid	|String|	否	|自定义流水号|
+|evtime |String|	是	|时间（errcode为action则是点击时间，read是阅读时间，否则为回执时间）|
 |errcode|	String|	是	|回执错误码（参考回执报告错误码对照表）|
 
 
@@ -336,12 +339,8 @@ mos
 
 |错误状态|错误描述|
 |---|---|
-|0/DELIVRD	|送到手机|
-|EXPIRED	|消息过期|
-|DELETED	|消息被删除|
+|DELIVRD	|送到手机|
 |UNDELIV	|无法投递|
-|UNKNOWN	|状态不知|
-|REJECTD	|短信被拒绝|
-|ACCEPTD	|API接口消息被接收|
-|REJECTD	|API接口消息被拒绝|
+|UNKNOWN	|发送失败|
+
 ```
