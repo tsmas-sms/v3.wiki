@@ -342,5 +342,7 @@ mos
 |DELIVRD	|送到手机|
 |UNDELIV	|无法投递|
 |UNKNOWN	|发送失败|
+|ACTION         |点击|
+|READ           |已读|
 
 ```
