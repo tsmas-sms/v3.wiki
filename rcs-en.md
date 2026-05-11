@@ -230,12 +230,14 @@ POST request   JSON format
  "total": "2",
  "rpts": [{
   "channelname": "SMS",
+  "evtime": "2026-05-11 23:23:29",
   "errcode": "DELIVRD",
   "msgid": "XXX",
   "phone": "0062862565898",
         "sid": "123"
   }, {
   "channelname": "RCS",
+  "evtime": "2026-05-11 23:23:29",
   "errcode": "DELIVRD",
   "msgid": "XXX",
   "phone": "0062862565899",
@@ -259,8 +261,10 @@ rpts
 |---|---|---|---|
 |msgid	|String|	Yes	|Return serial number|
 |phone	|String|	Yes	|Mobile phone number|
+|channelname|String|	No	|channel name|
 |sid	|String|	No	|Custom serial number|
-|errcode|	String|	Yes	|Acknowledgement error code (refer to the Acknowledgement Report Error Code Comparison Table)|
+|evtime |String| Yes |Time (if errcode is action, it is the click time; if read, it is the reading time; otherwise, it is the receipt time)|
+|errcode|	String|	Yes	|Acknowledgement error code (refer to 1.5.2 the Acknowledgement Report Error Code Comparison Table)|
 
 
 ### 1.4 Upstream Push
@@ -336,12 +340,10 @@ mos
 
 |Error Status|Error Description|
 |---|---|
-|0/DELIVRD	|Delivered to mobile phone|
-|EXPIRED	|Expired message|
-|DELETED	|The message has been deleted|
+|DELIVRD	|Delivered to mobile phone|
 |UNDELIV	|Undeliverable|
 |UNKNOWN	|Status unknown|
-|REJECTD	|Message rejected|
-|ACCEPTD	|API interface message received|
-|REJECTD	|API interface message rejected|
+|ACTION        | clicked|
+|READ          |  readed|
+
 ```
