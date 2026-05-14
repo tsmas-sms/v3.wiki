@@ -154,7 +154,7 @@ cardheader
 |description|String	|是	|描述|
 |urlImage|String|	是|	图片路径，最大尺寸. 1440px x 720px|
 |urlThumbnail|String	|是	|缩略图路径|
-|link|String	|是	|按钮组件|
+|link|String	|是	|电话组件或者按钮组件|
 |horizontal|String	|是	|是否水平|
 
 
