@@ -154,7 +154,7 @@ cardheader
 |description|String	|Yes	|Description|
 |urlImage|String|	Yes|	Image path, maximum size. 1440px x 720px|
 |urlThumbnail|String	|Yes	|Thumbnail path|
-|link|String	|Yes	|Button Component|
+|link|String	|Yes	|Button Component or Telephone component|
 |horizontal|String	|Yes	|Whether it is horizontal|
 
 
@@ -166,7 +166,7 @@ cardbody
 |description|String	|Yes	|Description|
 |urlImage|String|	Yes|	Image path, maximum size. 960px x 720px|
 |urlThumbnail|String	|Yes	|Thumbnail path|
-|call|String	|Yes	|Telephone component|
+|call|String	|Yes	|Telephone component or Button component|
 
 
 link
